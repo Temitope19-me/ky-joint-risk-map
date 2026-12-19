@@ -48,6 +48,7 @@ ky$county <- tools::toTitleCase(sub("^kentucky,", "", ky$ID))
 ky$county[ky$county == "Mccreary"] <- "McCreary"
 ky$county[ky$county == "Mccracken"] <- "McCracken"
 ky$county[ky$county == "Larue"] <- "LaRue"
+ky$county[ky$county == "Mclean"] <- "McLean"
 ky <- st_make_valid(ky)
 ky <- st_transform(ky, 3089)
 ky <- ky[order(ky$fips), c("fips", "county")]
@@ -137,9 +138,9 @@ ky <- merge(ky, dat, by = "fips", all.x = TRUE)
 z <- function(x) (x - mean(x, na.rm = TRUE)) / sd(x, na.rm = TRUE)
 risk_z <- cbind(z(ky$overdose), z(ky$suicide), z(ky$distress))
 n_ok   <- rowSums(!is.na(risk_z))
-ky$risk_score <- ifelse(n_ok >= 2, round(rowMeans(risk_z, na.rm = TRUE), 2), NA)
+ky$risk_score <- ifelse(n_ok >= 2, round(rowMeans(risk_z, na.rm = TRUE), 2) + 0, NA)
 ky$risk_measures_used <- n_ok
-ky$service_gap <- round(rowMeans(cbind(-z(log(ky$mh_providers)), z(ky$uninsured)), na.rm = TRUE), 2)
+ky$service_gap <- round(rowMeans(cbind(-z(log(ky$mh_providers)), z(ky$uninsured)), na.rm = TRUE), 2) + 0
 ky$risk_rank <- rank(-ky$risk_score, na.last = "keep", ties.method = "min")
 
 tert <- function(x) cut(x, quantile(x, c(0, 1/3, 2/3, 1), na.rm = TRUE),
