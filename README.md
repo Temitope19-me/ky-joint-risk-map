@@ -6,9 +6,17 @@ Live site: https://bluegrassbeacon.org
 
 Project lead and maintainer: Ruth Temitope Abioye, MPH (abioyeruth13@gmail.com)
 
-An R-built, static web page mapping the joint risk of drug overdose death, suicide
+An R-built, static website mapping the joint risk of drug overdose death, suicide
 and frequent mental distress across Kentucky's 120 counties, and flagging counties
-where high risk meets thin mental health services.
+where high risk meets thin mental health services. Version 0.3.0 has icon tabs, in
+this order: Home, How to use, Map, Charts, Trends, KY vs states, Priority counties,
+Compare counties, All counties, Methodology, Data sources and About. The Home page and Trends
+tab also load CDC's provisional overdose death counts live in the visitor's browser.
+
+Data: County Health Rankings & Roadmaps 2025 release, updated with the March 2026
+supplemental release (overdose deaths 2021-2023, suicides 2019-2023, mental health
+providers 2025, uninsurance 2023; frequent mental distress stays at 2022 because the
+supplement has no 2023 estimates for Kentucky).
 
 ## Files
 
@@ -17,6 +25,8 @@ where high risk meets thin mental health services.
 - `template.html`: the page layout, styles and interactivity. R fills in the data.
 - `index.html`: the finished page that the website shows.
 - `ky_county_profiles.csv`: every county's measures, scores, ranks and flags.
+- `analytic_supplement_20260325.csv`: the March 2026 supplemental release. The script
+  uses it for the newer years and keeps the 2025 values to show the change.
 - `ruth_photo.jpg`: photo used on the About card.
 - `CNAME`: tells GitHub Pages to use the bluegrassbeacon.org address. Do not delete.
 

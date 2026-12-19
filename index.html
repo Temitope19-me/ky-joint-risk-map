@@ -9,20 +9,37 @@
 :root{--bg:#f3f6f9;--card:#fff;--ink:#14202b;--muted:#556170;--line:#dbe2e9;--accent:#0f4c75;--accent-ink:#fff;--soft:#e8f1f7;--teal:#0e8a7e;--od:#c8384a;--su:#6f42a8;--di:#d98a12;--sv:#0e8a7e;--warn:#8a5a00;--warn-bg:#fff5e0;--focus:#f2b705;--na:#eceff2;--hot:#9e2a2b;--good:#2f6690}
 [data-theme=dark]{--bg:#10151b;--card:#18212b;--ink:#e8eaed;--muted:#a3abb5;--line:#2c3742;--accent:#7fb8e0;--accent-ink:#0b1722;--soft:#1d2a36;--teal:#3cc4b4;--od:#f07080;--su:#b18be6;--di:#f2b04c;--sv:#3cc4b4;--warn:#f2c46b;--warn-bg:#2e2615;--na:#2a2f35;--hot:#e07a7b;--good:#8fb3d3}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header{background:var(--card)}
 .bar{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand svg{width:26px;height:26px}
-.tabs{display:flex;gap:2px;flex:1;flex-wrap:wrap}
-.tabs a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:5px}
-.tabs a svg{width:15px;height:15px;flex:none}
-.tabs a:hover{color:var(--ink);background:var(--soft)}
-.tabs a[aria-current=page]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+
+
+.tagline{flex:1;color:var(--muted);font-size:.92rem}
+.navrow{background:linear-gradient(90deg,#0f3d5e 0%,#0f4c75 45%,#0e8a7e 100%);position:sticky;top:0;z-index:20;box-shadow:0 3px 12px rgba(15,61,94,.25)}
+.navrow .bar{padding:8px 20px}
+.tabs a{text-decoration:none;color:#fff;font-size:.98rem;font-weight:700;padding:8px 13px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;letter-spacing:.01em;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.tabs a svg{width:20px;height:20px;flex:none}
+.tabs a:hover{background:rgba(255,255,255,.2)}
+.tabs a[aria-current=page]{background:#fff;color:#0f3d5e;border-color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tabs a[aria-current=page] svg{color:var(--tc,#0f4c75)}
+.pagehead{border-radius:16px;padding:22px 26px;margin:0 0 18px;color:#fff;display:flex;gap:18px;align-items:center;box-shadow:0 6px 20px rgba(15,61,94,.15)}
+.pagehead .pi{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.pagehead .pi svg{width:32px;height:32px}
+.pagehead h1,.pagehead h2{color:#fff;margin:0 0 4px;font-size:1.75rem}
+.pagehead .lede{color:rgba(255,255,255,.9);margin:0}
+.view .card{border-top:4px solid var(--vc,var(--line))}
+.view .card.herobox{border-top:0}
+section.doc.view{border-top:0;padding:0;background:transparent;border:0}
+section.doc.view>.docbody{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:14px;padding:18px 22px}
+body{background:linear-gradient(180deg,#eef5fb 0%,#f6f3fb 50%,#f3f8f4 100%);background-attachment:fixed}
+[data-theme=dark] body{background:var(--bg)}
 .toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
 .status{background:var(--soft);border-bottom:1px solid var(--line);font-size:.84rem;color:var(--muted)}
 .status .bar{padding:6px 20px;gap:6px 18px}
@@ -153,15 +170,16 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="navrow"><nav class="tabs bar" aria-label="Main"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#help" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>How to use</span></a><a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="#charts" data-tab="charts"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Charts</span></a><a href="#trends" data-tab="trends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trends</span></a><a href="#states" data-tab="states"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>KY vs states</span></a><a href="#priority" data-tab="priority"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span>Priority counties</span></a><a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>Compare counties</span></a><a href="#counties" data-tab="counties"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/></svg><span>All counties</span></a><a href="#methodology" data-tab="methodology"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/></svg><span>Methodology</span></a><a href="#sources" data-tab="sources"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Data sources</span></a><a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About</span></a></nav></div>
 <header><div class="bar">
   <a class="brand" href="#home" aria-label="Bluegrass Beacon home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--accent)"/><path d="M16 6l3.2 7.2 7.8.6-6 5 1.9 7.7L16 22.4 9.1 26.5l1.9-7.7-6-5 7.8-.6z" fill="var(--accent-ink)"/></svg>Bluegrass Beacon</a>
-  <nav class="tabs" aria-label="Main">
-    <a href="#home" data-tab="home">Home</a><a href="#about" data-tab="about">About</a><a href="#help" data-tab="help" title="How to use"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>How to use</a><a href="#map" data-tab="map">Map</a><a href="#charts" data-tab="charts">Charts</a><a href="#trends" data-tab="trends">Trends</a><a href="#states" data-tab="states">KY vs states</a><a href="#priority" data-tab="priority">Priority counties</a><a href="#compare" data-tab="compare">Compare counties</a><a href="#counties" data-tab="counties">All counties</a><a href="#methodology" data-tab="methodology">Methodology</a><a href="#sources" data-tab="sources">Data sources</a>
-  </nav>
+  <span class="tagline">Overdose, suicide and mental distress across Kentucky's 120 counties</span>
   <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
 </div>
+
 <div class="status"><div class="bar" id="status"></div></div>
 </header>
+
 
 <main id="main">
 <div class="banner" id="banner" hidden></div>
@@ -208,14 +226,13 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <!-- HOW TO USE -->
 <div class="view" id="help" hidden>
   <h1>How to use Bluegrass Beacon</h1>
-  <p class="lede">A two-minute guide. Each tab along the top answers one question. Work from left to right, or jump straight to the tab you need.</p>
+  <p class="lede">A two-minute guide. Each tab along the top answers one question. They run in the order most readers need them: start with the overview, explore the map and charts, check trends and national rankings, focus on priority counties, then read how the scores were made and who made them.</p>
   <div class="card">
     <h2 class="ct">What each tab does</h2>
     <div style="overflow:auto"><table>
       <thead><tr><th>Tab</th><th>Question it answers</th><th>What to do there</th></tr></thead>
       <tbody>
         <tr><td><a href="#home">Home</a></td><td>What is the overall picture for Kentucky?</td><td>Read the headline figures, the three harms and the key findings.</td></tr>
-        <tr><td><a href="#about">About</a></td><td>Who made this, and who is it for?</td><td>See the purpose, intended users, project lead, citation and privacy notes.</td></tr>
         <tr><td><a href="#map">Map</a></td><td>Where in Kentucky is risk highest?</td><td>Pick a measure from the "Measure" list. Click a county, or choose it in "Find a county", to open its profile.</td></tr>
         <tr><td><a href="#charts">Charts</a></td><td>Which counties stand out, and does risk line up with service shortages?</td><td>Change the measure on the top chart. Hover over a bar or dot for its value; click it to open that county.</td></tr>
         <tr><td><a href="#trends">Trends</a></td><td>Is the situation getting better or worse?</td><td>See how each measure changed between the last two data releases, and follow overdose deaths month by month over five years (CDC, loaded live).</td></tr>
@@ -225,6 +242,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
         <tr><td><a href="#counties">All counties</a></td><td>What are the figures for every county?</td><td>Search by name, sort any column, and download all 120 counties as a CSV file.</td></tr>
         <tr><td><a href="#methodology">Methodology</a></td><td>How are the scores calculated?</td><td>Read the five steps behind the scores and their limitations.</td></tr>
         <tr><td><a href="#sources">Data sources</a></td><td>Where do the numbers come from, and how recent are they?</td><td>Check the original source and years of data for each measure.</td></tr>
+        <tr><td><a href="#about">About</a></td><td>Who made this, and who is it for?</td><td>See the purpose, intended users, project lead, citation and privacy notes.</td></tr>
       </tbody></table></div>
   </div>
   <div class="two">
@@ -410,6 +428,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <!-- METHODOLOGY -->
 <section class="card doc view" id="methodology" hidden>
   <h2>Methodology</h2>
+  <p class="lede">How the scores are calculated, step by step, and what they cannot tell you.</p>
   <h3>1. Joint risk score</h3>
   <p>Drug overdose deaths per 100,000, suicides per 100,000 and the percentage of adults with frequent mental distress (14 or more days of poor mental health in the past 30) are each converted to a z-score: the distance from the Kentucky county average in standard deviations. The joint risk score is their average. A county needs at least two of the three measures, because small counts are suppressed at source; some rural counties therefore use two.</p>
   <h3>2. Service gap score</h3>
@@ -435,6 +454,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <!-- DATA SOURCES -->
 <section class="card doc view" id="sources" hidden>
   <h2>Data sources</h2>
+  <p class="lede">Where every number comes from, and which years each measure covers.</p>
   <p>Current dataset: <b id="srclabel"></b>.</p>
   <div style="overflow:auto"><table id="srctable"></table></div>
   <h3>Other sources</h3>
@@ -455,6 +475,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <!-- ABOUT -->
 <section class="card doc view" id="about" hidden>
   <h2>About Bluegrass Beacon</h2>
+  <p class="lede">What the tool is, why it exists, who it serves and who leads it.</p>
   <p>Bluegrass Beacon is a free, open-source web tool that shows, for each of Kentucky's 120 counties, how three linked causes of harm overlap: drug overdose deaths, suicide, and frequent mental distress. It then sets that risk against the local supply of mental health providers and the share of residents without health insurance, so that users can see where need is high <i>and</i> help is hard to reach.</p>
   <h3>Why look at three harms together</h3>
   <p>Mental health conditions, suicide and opioid harm share many of the same risk factors, including chronic pain, trauma, economic hardship and limited access to care, and they often affect the same people and the same places. Most public dashboards show each harm separately. Bluegrass Beacon combines them into one joint risk score, so a county facing all three at once stands out, and so services that treat mental health and substance use together can be directed where they are most needed.</p>
@@ -471,7 +492,6 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <div class="author" id="author" hidden></div>
   <p style="margin-top:12px"><b>Ruth Temitope Abioye, MPH</b> is a public health researcher specialising in behavioural health and substance use. She holds a Master of Public Health with Distinction from the University of Dundee, United Kingdom (2025), which she completed as a <b>Commonwealth Shared Scholar</b>, and a Bachelor of Public Health from Adeleke University, Nigeria (2020).</p>
   <ul>
-    <li><b>Current role:</b> Research Associate at Clifton Insight, Bristol, United Kingdom, where she drafts evidence-review protocols and contributes to systematic reviews and evidence synthesis.</li>
     <li><b>Research focus:</b> the shared drivers of mental health conditions, suicide and opioid misuse, including risk factors for mortality among people who use drugs in an NIH-funded rural Appalachian Kentucky cohort.</li>
     <li><b>Role in Bluegrass Beacon:</b> project lead and maintainer, responsible for the tool, its public health focus and its data updates.</li>
   </ul>
@@ -490,7 +510,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 </main>
 
 <footer><div class="bar">
-  <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#help">How to use</a></li><li><a href="#map">Map</a></li><li><a href="#charts">Charts</a></li><li><a href="#trends">Trends</a></li><li><a href="#states">KY vs states</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#sources">Data sources</a></li><li><a href="#cite">Cite this tool</a></li><li><a href="https://github.com/kayoderasaqoladapo-prog/ky-joint-risk-map">Source on GitHub</a></li></ul>
+  <ul><li><a href="#home">Home</a></li><li><a href="#help">How to use</a></li><li><a href="#map">Map</a></li><li><a href="#charts">Charts</a></li><li><a href="#trends">Trends</a></li><li><a href="#states">KY vs states</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#sources">Data sources</a></li><li><a href="#about">About</a></li><li><a href="#cite">Cite this tool</a></li><li><a href="https://github.com/kayoderasaqoladapo-prog/ky-joint-risk-map">Source on GitHub</a></li></ul>
   <span id="foot"></span>
 </div></footer>
 
@@ -547,6 +567,20 @@ const SRC = [["Drug overdose deaths per 100,000", "National Center for Health St
 document.getElementById("srctable").innerHTML = `<thead><tr><th>Measure</th><th>Original source</th><th>Years of data</th><th>Notes</th></tr></thead><tbody>${SRC.map(([m, s, k, n]) => `<tr><td>${m}</td><td>${s}</td><td>${(Y[k] || "").replace("-", "–")}</td><td class="muted">${n}</td></tr>`).join("")}</tbody>`;
 
 document.querySelectorAll(".nprio").forEach(e => e.textContent = C.filter(c => c.priority).length);
+// Colourful page banners with each tab's icon
+const THEME = {help: ["#6f42a8", "#a77be0"], map: ["#0f4c75", "#2f8fc4"], charts: ["#7b3fa0", "#c2589a"], trends: ["#b3263a", "#e0704f"], states: ["#b26a00", "#e5a43a"], priority: ["#a8243a", "#d9534f"], compare: ["#155e75", "#2aa198"], counties: ["#1f5d8c", "#4f86b5"], methodology: ["#3d4f9f", "#6b7fd7"], sources: ["#0e7a6e", "#3cc4b4"], about: ["#0f3d5e", "#0e8a7e"]};
+Object.entries(THEME).forEach(([id, [c1, c2]]) => {
+  const v = document.getElementById(id); if (!v) return;
+  v.style.setProperty("--vc", c1);
+  const h = v.querySelector("h1") || v.querySelector("h2"); if (!h) return;
+  const lede = h.nextElementSibling && h.nextElementSibling.classList.contains("lede") ? h.nextElementSibling : null;
+  const tabIcon = document.querySelector(`.tabs a[data-tab="${id}"] svg`);
+  const head = document.createElement("div"); head.className = "pagehead"; head.style.background = `linear-gradient(120deg, ${c1}, ${c2})`;
+  head.innerHTML = `<div class="pi">${tabIcon ? tabIcon.outerHTML : ""}</div><div></div>`;
+  h.parentNode.insertBefore(head, h); head.lastChild.appendChild(h); if (lede) head.lastChild.appendChild(lede);
+  if (v.tagName === "SECTION") { const body = document.createElement("div"); body.className = "docbody"; while (head.nextSibling) body.appendChild(head.nextSibling); v.appendChild(body); }
+  const tab = document.querySelector(`.tabs a[data-tab="${id}"]`); if (tab) tab.style.setProperty("--tc", c1);
+});
 // HOME
 function cmpText(v, ref, d, worse, unit) {
   if (v === null || ref === null || ref === undefined) return "";
@@ -993,11 +1027,12 @@ function route() {
   if (id === "trends") renderTrends();
   if (id === "states") renderStates();
   if (id === "priority" || id === "counties") tables();
-  if (anchor) document.getElementById(anchor).scrollIntoView(); else window.scrollTo(0, 0);
+  setTimeout(() => { if (anchor) document.getElementById(anchor).scrollIntoView(); else window.scrollTo(0, 0); }, 0);
   const t = {home: "", help: "How to use", map: "Map", charts: "Charts", trends: "Trends", states: "Kentucky vs other states", compare: "Compare counties", priority: "Priority counties", counties: "All counties", methodology: "Methodology", sources: "Data sources", about: "About"}[id];
   document.title = (t ? t + " | " : "") + "Bluegrass Beacon";
 }
 window.addEventListener("hashchange", route);
+window.addEventListener("load", () => setTimeout(() => { if (location.hash !== "#cite") window.scrollTo(0, 0); }, 60));
 draw(); tables(); route(); loadLive(); loadStateSeries();
 </script>
 </body>
