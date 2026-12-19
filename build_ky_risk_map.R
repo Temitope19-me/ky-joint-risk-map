@@ -1,0 +1,216 @@
+# Kentucky Joint Risk Map
+# Builds a self-contained web page (index.html) mapping the joint risk of
+# mental distress, suicide and drug overdose across Kentucky's 120 counties,
+# and flags counties where high risk meets thin mental health services.
+#
+# Run with:  Rscript build_ky_risk_map.R
+# Output:    docs/index.html   (open in any browser, or publish on GitHub Pages)
+#            docs/ky_county_profiles.csv
+#
+# Data: County Health Rankings & Roadmaps analytic data file (downloaded
+# automatically). If the download fails, or USE_SAMPLE is TRUE, the script
+# uses a clearly labelled sample dataset so you can see how the page works.
+
+# Step 1: Load packages (sf for county shapes, maps for the bundled county
+#         boundaries, spdep for spatial cluster analysis, jsonlite for the page)
+pkgs <- c("sf", "maps", "spdep", "jsonlite")
+missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing) > 0) install.packages(missing, repos = "https://cloud.r-project.org")
+suppressPackageStartupMessages({ library(sf); library(spdep); library(jsonlite) })
+sf_use_s2(FALSE)
+
+# Step 2: Settings you may want to change
+USE_SAMPLE  <- FALSE
+CHR_YEAR    <- 2025
+CHR_URL     <- "https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025_v3.csv"
+CHR_FILE    <- basename(CHR_URL)
+OUT_DIR     <- "docs"
+APP_VERSION <- "0.1.0"
+dir.create(OUT_DIR, showWarnings = FALSE)
+set.seed(2026)
+
+# Step 3: List Kentucky's 54 Appalachian counties (Appalachian Regional Commission)
+appalachian <- c("Adair", "Bath", "Bell", "Boyd", "Breathitt", "Carter", "Casey", "Clark",
+  "Clay", "Clinton", "Cumberland", "Edmonson", "Elliott", "Estill", "Fleming", "Floyd",
+  "Garrard", "Green", "Greenup", "Harlan", "Hart", "Jackson", "Johnson", "Knott", "Knox",
+  "Laurel", "Lawrence", "Lee", "Leslie", "Letcher", "Lewis", "Lincoln", "McCreary",
+  "Madison", "Magoffin", "Martin", "Menifee", "Metcalfe", "Monroe", "Montgomery", "Morgan",
+  "Nicholas", "Owsley", "Perry", "Pike", "Powell", "Pulaski", "Robertson", "Rockcastle",
+  "Rowan", "Russell", "Wayne", "Whitley", "Wolfe")
+stopifnot(length(appalachian) == 54)
+
+# Step 4: Build Kentucky county shapes from the maps package (no download needed),
+#         attach 5-digit FIPS codes and project to the Kentucky state plane (EPSG:3089)
+ky <- st_as_sf(maps::map("county", "kentucky", plot = FALSE, fill = TRUE))
+data(county.fips, package = "maps")
+ky$fips <- sprintf("%05d", county.fips$fips[match(ky$ID, county.fips$polyname)])
+ky$county <- tools::toTitleCase(sub("^kentucky,", "", ky$ID))
+ky$county[ky$county == "Mccreary"] <- "McCreary"
+ky$county[ky$county == "Mccracken"] <- "McCracken"
+ky$county[ky$county == "Larue"] <- "LaRue"
+ky <- st_make_valid(ky)
+ky <- st_transform(ky, 3089)
+ky <- ky[order(ky$fips), c("fips", "county")]
+ky$appalachian <- ky$county %in% appalachian
+stopifnot(nrow(ky) == 120, sum(ky$appalachian) == 54)
+
+# Step 5: Get the county data. Try the County Health Rankings file; if that fails,
+#         fall back to the sample dataset
+read_chr <- function() {
+  if (!file.exists(CHR_FILE) || file.size(CHR_FILE) < 1e5) {
+    tmp <- tempfile(fileext = ".csv")
+    ok <- tryCatch(download.file(CHR_URL, tmp, mode = "wb", quiet = TRUE) == 0, error = function(e) FALSE)
+    if (!ok || file.size(tmp) < 1e5) stop("download failed; you can download the file yourself from ",
+                                          CHR_URL, " and save it next to this script")
+    file.copy(tmp, CHR_FILE, overwrite = TRUE)
+  }
+  hdr   <- read.csv(CHR_FILE, nrows = 1, header = FALSE, check.names = FALSE)
+  codes <- read.csv(CHR_FILE, skip = 1, nrows = 1, header = FALSE)
+  d     <- read.csv(CHR_FILE, skip = 2, header = FALSE, colClasses = "character")
+  names(d) <- as.character(hdr[1, ])
+  find <- function(name_pattern, code) {
+    j <- which(grepl(name_pattern, names(d), ignore.case = TRUE) & grepl("raw value$", names(d), ignore.case = TRUE))
+    if (length(j) == 0) j <- which(tolower(as.character(codes[1, ])) == paste0(code, "_rawvalue"))
+    if (length(j) == 0) stop("Column not found in the County Health Rankings file: ", name_pattern)
+    as.numeric(d[[j[1]]])
+  }
+  state <- d[[grep("^State Abbreviation$", names(d))[1]]]
+  cfips <- d[[grep("^5-digit FIPS Code$", names(d))[1]]]
+  keep  <- state == "KY" & !grepl("000$", cfips)
+  data.frame(
+    fips          = sprintf("%05d", as.integer(cfips[keep])),
+    overdose      = find("^Drug Overdose Deaths raw", "v138")[keep],
+    suicide       = find("^Suicides raw", "v161")[keep],
+    distress      = find("^Frequent Mental Distress raw", "v145")[keep],
+    mh_providers  = find("^Mental Health Providers raw", "v062")[keep],
+    uninsured     = find("^Uninsured raw", "v085")[keep],
+    income        = find("^Median Household Income raw", "v063")[keep],
+    rural         = find("^% Rural raw", "v058")[keep],
+    population    = find("^Population raw", "v051")[keep])
+}
+
+make_sample <- function() {
+  a <- ky$appalachian; n <- nrow(ky)
+  pop <- round(exp(rnorm(n, ifelse(a, 9.9, 10.3), 0.8)))
+  pop[ky$county == "Jefferson"] <- 780000; pop[ky$county == "Fayette"] <- 320000
+  d <- data.frame(
+    fips         = ky$fips,
+    overdose     = pmax(round(rnorm(n, 38 + 28 * a, 12), 1), 5),
+    suicide      = pmax(round(rnorm(n, 17 + 6 * a, 4), 1), 4),
+    distress     = round(pmin(pmax(rnorm(n, 0.165 + 0.045 * a, 0.015), 0.10), 0.30), 3),
+    mh_providers = round(exp(rnorm(n, log(ifelse(a, 1.1e-3, 1.9e-3)), 0.55)), 6),
+    uninsured    = round(pmin(pmax(rnorm(n, 0.065 + 0.01 * a, 0.012), 0.03), 0.14), 3),
+    income       = round(rnorm(n, 58000 - 17000 * a, 7000), -2),
+    rural        = round(pmin(pmax(rnorm(n, 0.62 + 0.25 * a, 0.18), 0), 1), 3),
+    population   = pop)
+  d$overdose[d$population < 8000 & runif(n) < 0.6] <- NA
+  d$suicide[d$population < 10000 & runif(n) < 0.7] <- NA
+  d
+}
+
+is_sample <- USE_SAMPLE
+dat <- NULL
+if (!USE_SAMPLE) {
+  dat <- tryCatch(read_chr(), error = function(e) {
+    message("Could not use the County Health Rankings file (", conditionMessage(e), ").")
+    message("Falling back to the SAMPLE dataset. The page will be labelled as sample data.")
+    NULL
+  })
+  if (is.null(dat)) is_sample <- TRUE
+}
+if (is_sample) dat <- make_sample()
+DATA_LABEL <- if (is_sample) "Sample data (fictional values for demonstration only)" else
+  sprintf("County Health Rankings & Roadmaps, %d release", CHR_YEAR)
+
+# Step 6: Put every measure on a common scale (rates per 100,000 and percentages)
+to_pct  <- function(x) if (max(x, na.rm = TRUE) <= 1) 100 * x else x
+to_rate <- function(x) if (max(x, na.rm = TRUE) < 1) 1e5 * x else x
+dat <- within(dat, {
+  distress <- to_pct(distress); uninsured <- to_pct(uninsured); rural <- to_pct(rural)
+  mh_providers <- to_rate(mh_providers)
+})
+ky <- merge(ky, dat, by = "fips", all.x = TRUE)
+
+# Step 7: Joint risk score = average of the z-scores for overdose deaths, suicide
+#         and frequent mental distress (needs at least 2 of the 3 measures).
+#         Service gap score = average z-score of low provider supply and uninsurance
+z <- function(x) (x - mean(x, na.rm = TRUE)) / sd(x, na.rm = TRUE)
+risk_z <- cbind(z(ky$overdose), z(ky$suicide), z(ky$distress))
+n_ok   <- rowSums(!is.na(risk_z))
+ky$risk_score <- ifelse(n_ok >= 2, round(rowMeans(risk_z, na.rm = TRUE), 2), NA)
+ky$risk_measures_used <- n_ok
+ky$service_gap <- round(rowMeans(cbind(-z(log(ky$mh_providers)), z(ky$uninsured)), na.rm = TRUE), 2)
+ky$risk_rank <- rank(-ky$risk_score, na.last = "keep", ties.method = "min")
+
+tert <- function(x) cut(x, quantile(x, c(0, 1/3, 2/3, 1), na.rm = TRUE),
+                        labels = c("Low", "Medium", "High"), include.lowest = TRUE)
+ky$risk_level    <- as.character(tert(ky$risk_score))
+ky$service_level <- as.character(tert(ky$service_gap))
+ky$priority <- !is.na(ky$risk_level) & ky$risk_level == "High" & ky$service_level == "High"
+
+# Step 8: Spatial cluster analysis (Local Moran's I, queen contiguity):
+#         finds hot spots, where high-risk counties sit next to other high-risk counties
+ok  <- !is.na(ky$risk_score)
+nb  <- poly2nb(ky[ok, ], queen = TRUE, snap = 500)
+lw  <- nb2listw(nb, style = "W", zero.policy = TRUE)
+lm  <- localmoran(ky$risk_score[ok], lw, zero.policy = TRUE)
+x   <- ky$risk_score[ok]; lag <- lag.listw(lw, x, zero.policy = TRUE)
+p   <- lm[, grep("^Pr", colnames(lm))[1]]
+cl  <- ifelse(p >= 0.05, "Not significant",
+       ifelse(x > 0 & lag > 0, "Hot spot (high-high)",
+       ifelse(x < 0 & lag < 0, "Cold spot (low-low)",
+       ifelse(x > 0, "High outlier (high-low)", "Low outlier (low-high)"))))
+ky$cluster <- "Insufficient data"; ky$cluster[ok] <- cl
+gm <- moran.test(x, lw, zero.policy = TRUE)
+global_I <- sprintf("Global Moran's I = %.2f (p %s)", gm$estimate[1],
+                    ifelse(gm$p.value < 0.001, "< 0.001", sprintf("= %.3f", gm$p.value)))
+
+cat("Data:", DATA_LABEL, "\n")
+cat("Counties with a risk score:", sum(ok), "of 120\n")
+cat("Priority counties (high risk + high service gap):", sum(ky$priority), "\n")
+cat("Hot spots:", sum(ky$cluster == "Hot spot (high-high)"), "|", global_I, "\n")
+
+# Step 9: Save the county profiles as a CSV (for analysts and for the page's download button)
+prof <- st_drop_geometry(ky)[, c("fips", "county", "appalachian", "population", "overdose",
+  "suicide", "distress", "mh_providers", "uninsured", "income", "rural", "risk_score",
+  "risk_rank", "risk_level", "service_gap", "service_level", "priority", "cluster")]
+num1 <- c("overdose", "suicide", "distress", "mh_providers", "uninsured", "rural")
+prof[num1] <- lapply(prof[num1], round, 1)
+prof <- prof[order(prof$risk_rank), ]
+write.csv(prof, file.path(OUT_DIR, "ky_county_profiles.csv"), row.names = FALSE, na = "")
+
+# Step 10: Convert the county shapes into SVG paths for the web page
+geo <- st_simplify(ky, dTolerance = 300, preserveTopology = TRUE)
+bb  <- st_bbox(geo); W <- 1000
+sc  <- W / (bb["xmax"] - bb["xmin"]); H <- ceiling((bb["ymax"] - bb["ymin"]) * sc)
+to_path <- function(g) {
+  polys <- if (inherits(g, "MULTIPOLYGON")) unlist(g, recursive = FALSE) else g
+  paste(vapply(polys, function(ring) {
+    xy <- ring
+    px <- round((xy[, 1] - bb["xmin"]) * sc, 1); py <- round((bb["ymax"] - xy[, 2]) * sc, 1)
+    paste0("M", paste(px, py, sep = ",", collapse = "L"), "Z")
+  }, character(1)), collapse = "")
+}
+paths <- vapply(st_geometry(geo), function(g) to_path(st_cast(g, "MULTIPOLYGON")), character(1))
+centroids <- st_coordinates(st_point_on_surface(st_geometry(geo)))
+
+# Step 11: Package the data for the page as JSON
+recs <- lapply(seq_len(nrow(ky)), function(i) {
+  r <- st_drop_geometry(ky)[i, ]
+  list(fips = r$fips, name = r$county, app = r$appalachian, pop = r$population,
+       overdose = r$overdose, suicide = r$suicide, distress = r$distress,
+       mh = round(r$mh_providers, 1), uninsured = r$uninsured, income = r$income,
+       rural = r$rural, risk = r$risk_score, rank = r$risk_rank, riskLevel = r$risk_level,
+       gap = r$service_gap, gapLevel = r$service_level, priority = r$priority,
+       cluster = r$cluster, d = paths[i])
+})
+json <- toJSON(list(counties = recs, w = W, h = H, sample = is_sample, label = DATA_LABEL,
+                    moran = global_I, version = APP_VERSION,
+                    built = format(Sys.Date(), "%d %B %Y")),
+               auto_unbox = TRUE, na = "null", digits = NA)
+
+# Step 12: Write the web page from the HTML template and save it
+tpl  <- paste(readLines("template.html", warn = FALSE), collapse = "\n")
+page <- sub("__DATA__", json, tpl, fixed = TRUE)
+writeLines(page, file.path(OUT_DIR, "index.html"), useBytes = TRUE)
+cat("Done. Open", file.path(OUT_DIR, "index.html"), "in a browser.\n")

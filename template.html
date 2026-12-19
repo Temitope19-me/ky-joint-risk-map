@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kentucky Joint Risk Map</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#dde1e6;--accent:#1f4e79;--accent-ink:#fff;--soft:#eef3f8;--warn:#8a5a00;--warn-bg:#fff5e0;--focus:#f2b705;--na:#eceff2}
+[data-theme=dark]{--bg:#121417;--card:#1b1f24;--ink:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb3d3;--accent-ink:#0e1a26;--soft:#1f2933;--warn:#f2c46b;--warn-bg:#2e2615;--na:#2a2f35}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:16px;flex:1}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--ink)}
+.toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:1.9rem;margin:8px 0 6px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:760px;margin:0 0 18px}
+.banner{background:var(--warn-bg);color:var(--warn);border:1px solid currentColor;border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.15rem}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.9rem;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-end}
+.controls label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+select,input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:240px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.check{display:flex;gap:8px;align-items:center;font-size:.95rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mapwrap{position:relative}
+svg{width:100%;height:auto;display:block}
+.county{stroke:var(--card);stroke-width:.8;cursor:pointer;transition:opacity .15s}
+.county:focus{outline:none;stroke:var(--focus);stroke-width:3}
+.county.dim{opacity:.18}
+.county.sel{stroke:var(--ink);stroke-width:2.4}
+.prio{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:5 3;pointer-events:none}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:.85rem;display:none;white-space:nowrap;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin-top:10px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.profile h3{margin:0 0 2px;font-size:1.3rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tag{font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.tag.hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.muted{color:var(--muted);font-size:.88rem}
+.btn{font:inherit;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll thead th{position:sticky;top:0;background:var(--card)}
+section.doc h2{font-size:1.25rem;margin:0 0 8px}
+section.doc p,section.doc li{max-width:820px}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .bar{font-size:.85rem;color:var(--muted);display:block}
+footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar">
+  <a class="brand" href="#top"><span>&#9670;</span> KY Joint Risk Map</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#methodology">Methodology</a><a href="#sources">Data sources</a></nav>
+  <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
+</div></header>
+
+<main id="main">
+  <h1 id="top">Where is joint risk highest, and where are services thinnest?</h1>
+  <p class="lede">Explore drug overdose deaths, suicide and frequent mental distress across Kentucky's 120 counties, combined into one joint risk score. Counties where high risk meets thin mental health services are flagged as priorities. Everything runs in your browser; nothing you do here is sent anywhere.</p>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="card">
+    <h2 class="step"><span class="num">1</span>Choose what to map</h2>
+    <div class="controls">
+      <div><label for="measure">Measure</label><select id="measure"></select></div>
+      <div><label id="arealab">Counties</label>
+        <div class="seg" role="group" aria-labelledby="arealab">
+          <button type="button" data-area="all" aria-pressed="true">All Kentucky</button>
+          <button type="button" data-area="app" aria-pressed="false">Appalachian only</button>
+        </div></div>
+      <div class="check"><input type="checkbox" id="showprio" checked><label for="showprio" style="margin:0;color:var(--ink)">Outline priority counties</label></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card mapwrap">
+      <h2 class="step"><span class="num">2</span><span id="maptitle">Map</span></h2>
+      <p class="muted" id="mapnote" style="margin-top:-6px"></p>
+      <svg id="map" role="img" aria-labelledby="maptitle"></svg>
+      <div id="tip" role="status"></div>
+      <div class="legend" id="legend"></div>
+      <p class="muted" style="margin-bottom:0">Dashed outline: priority county (high joint risk and a large service gap). Select a county for its profile. A table of all counties is below the map.</p>
+    </div>
+    <aside class="card profile" id="profile" aria-live="polite">
+      <h2 class="step"><span class="num">3</span>County profile</h2>
+      <p class="muted">Select a county on the map or in the table.</p>
+    </aside>
+  </div>
+
+  <div class="card">
+    <h2 class="step"><span class="num">4</span>Priority counties</h2>
+    <p class="muted" style="margin-top:-6px">Counties in the top third for joint risk <em>and</em> the top third for service gap, ordered by joint risk.</p>
+    <div class="scroll"><table id="prio"><thead><tr><th>Rank</th><th>County</th><th class="n">Overdose /100k</th><th class="n">Suicide /100k</th><th class="n">Distress %</th><th class="n">MH providers /100k</th><th>Cluster</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 class="step" style="margin:0"><span class="num">5</span>All counties</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="search" id="search" placeholder="Search county" aria-label="Search county">
+        <button class="btn" id="dl" type="button">Download CSV</button>
+      </div>
+    </div>
+    <div class="scroll"><table id="all"><thead><tr><th>Rank</th><th>County</th><th class="n">Risk score</th><th>Risk</th><th>Service gap</th><th class="n">Population</th><th>Appalachian</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <section class="card doc" id="about">
+    <h2>About</h2>
+    <p>This tool supports public health agencies, opioid settlement administrators and researchers who need to decide where to focus screening, outreach and integrated mental health and substance use services. It looks at three linked harms together, because mental health conditions, suicide and opioid harm share risk factors and often occur in the same people and places.</p>
+    <p>It describes counties, not people. It is for planning and research, and is not for decisions about individual patients.</p>
+  </section>
+
+  <section class="card doc" id="methodology">
+    <h2>Methodology</h2>
+    <ol>
+      <li><strong>Joint risk score.</strong> Drug overdose deaths per 100,000, suicides per 100,000 and the percentage of adults with frequent mental distress are each converted to a z-score (distance from the Kentucky county average in standard deviations). The joint risk score is their average. A county needs at least two of the three measures; small counts are suppressed at source, so some rural counties use two.</li>
+      <li><strong>Service gap score.</strong> The average z-score of low mental health provider supply (log providers per 100,000, reversed) and the percentage uninsured.</li>
+      <li><strong>Levels and priority.</strong> Counties are split into thirds (low, medium, high) on each score. Priority counties are high on both.</li>
+      <li><strong>Hot spots.</strong> Local Moran's I with queen contiguity identifies counties whose high (or low) risk is shared with their neighbours, at p &lt; 0.05. <span id="moran"></span></li>
+    </ol>
+    <p class="muted">Limitations: county rates for small populations are unstable; the measures come from different years; a z-score average gives the three harms equal weight; and areas of high risk can contain people at low risk, and the reverse.</p>
+  </section>
+
+  <section class="card doc" id="sources">
+    <h2>Data sources</h2>
+    <ul>
+      <li>County measures: <span id="srclabel"></span>. Drug overdose deaths and suicides come from the National Center for Health Statistics (National Vital Statistics System); frequent mental distress from CDC's Behavioral Risk Factor Surveillance System; mental health providers from the CMS National Provider Identification file; uninsurance and income from the U.S. Census Bureau.</li>
+      <li>Appalachian counties: Appalachian Regional Commission (54 Kentucky counties).</li>
+      <li>County boundaries: U.S. Census Bureau boundaries as distributed in the R <code>maps</code> package.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="bar">
+  <ul><li><a href="#about">About</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#sources">Data sources</a></li></ul>
+  <span id="foot"></span>
+</div></footer>
+
+<script>
+const DATA = __DATA__;
+const C = DATA.counties;
+const fmt = (v, d = 1) => v === null || v === undefined ? "n/a" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const median = a => { const s = a.filter(v => v !== null).sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+const MEASURES = [
+  {key: "risk", label: "Joint risk score", unit: "z", d: 2, worse: "high"},
+  {key: "cluster", label: "Hot spots (Local Moran's I)", cat: true},
+  {key: "overdose", label: "Drug overdose deaths per 100,000", unit: "per 100k", d: 1, worse: "high"},
+  {key: "suicide", label: "Suicides per 100,000", unit: "per 100k", d: 1, worse: "high"},
+  {key: "distress", label: "Frequent mental distress (% of adults)", unit: "%", d: 1, worse: "high"},
+  {key: "mh", label: "Mental health providers per 100,000", unit: "per 100k", d: 0, worse: "low"},
+  {key: "uninsured", label: "Uninsured (%)", unit: "%", d: 1, worse: "high"},
+  {key: "income", label: "Median household income ($)", unit: "$", d: 0, worse: "low"},
+  {key: "gap", label: "Service gap score", unit: "z", d: 2, worse: "high"}
+];
+const SEQ = ["#eef3f8", "#c6d7e8", "#8fb3d3", "#4f86b5", "#1f4e79"];
+const CAT = {"Hot spot (high-high)": "#9e2a2b", "High outlier (high-low)": "#e09f7d", "Low outlier (low-high)": "#9cc3dc", "Cold spot (low-low)": "#2f6690", "Not significant": "#d9dde2", "Insufficient data": "var(--na)"};
+let state = {measure: "risk", area: "all", sel: null};
+
+// Banner, footer and data labels
+if (DATA.sample) { const b = document.getElementById("banner"); b.hidden = false; b.textContent = "You are viewing SAMPLE DATA. The values are fictional and only show how the tool works. Run the build script with internet access to load the County Health Rankings data."; }
+document.getElementById("srclabel").textContent = DATA.label;
+document.getElementById("moran").textContent = DATA.moran + " for the joint risk score.";
+document.getElementById("foot").textContent = `KY Joint Risk Map version ${DATA.version} · Built ${DATA.built} · Data: ${DATA.label}. For planning and research, not individual clinical decisions.`;
+
+// Measure menu
+const sel = document.getElementById("measure");
+MEASURES.forEach(m => { const o = document.createElement("option"); o.value = m.key; o.textContent = m.label; sel.appendChild(o); });
+sel.onchange = () => { state.measure = sel.value; draw(); };
+
+// Map
+const svg = document.getElementById("map");
+svg.setAttribute("viewBox", `0 0 ${DATA.w} ${DATA.h}`);
+const NS = "http://www.w3.org/2000/svg";
+const defs = document.createElementNS(NS, "defs");
+defs.innerHTML = '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--na)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9aa3ad" stroke-width="1.2"/></pattern>';
+svg.appendChild(defs);
+const gC = document.createElementNS(NS, "g"), gP = document.createElementNS(NS, "g");
+svg.append(gC, gP);
+const tip = document.getElementById("tip");
+const shapes = C.map((c, i) => {
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", c.d); p.setAttribute("class", "county"); p.setAttribute("tabindex", "0");
+  p.addEventListener("mousemove", e => { const r = svg.parentNode.getBoundingClientRect(); tip.style.display = "block"; tip.style.left = (e.clientX - r.left + 12) + "px"; tip.style.top = (e.clientY - r.top + 12) + "px"; tip.textContent = tipText(c); });
+  p.addEventListener("mouseleave", () => tip.style.display = "none");
+  p.addEventListener("click", () => select(i));
+  p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+  gC.appendChild(p);
+  const o = document.createElementNS(NS, "path"); o.setAttribute("d", c.d); o.setAttribute("class", "prio"); gP.appendChild(o);
+  return {p, o};
+});
+
+function cur() { return MEASURES.find(m => m.key === state.measure); }
+function inArea(c) { return state.area === "all" || c.app; }
+function tipText(c) { const m = cur(); return m.cat ? `${c.name}: ${c.cluster}` : `${c.name}: ${fmt(c[m.key], m.d)}${m.unit === "%" ? "%" : ""}`; }
+function breaks(m) {
+  const v = C.filter(inArea).map(c => c[m.key]).filter(x => x !== null).sort((a, b) => a - b);
+  return [0.2, 0.4, 0.6, 0.8].map(q => v[Math.floor(q * (v.length - 1))]);
+}
+function colour(m, v, br) {
+  if (v === null || v === undefined) return "url(#hatch)";
+  let k = br.filter(b => v > b).length;
+  if (m.worse === "low") k = 4 - k;
+  return SEQ[k];
+}
+
+function draw() {
+  const m = cur(), br = m.cat ? null : breaks(m);
+  document.getElementById("maptitle").textContent = m.label;
+  document.getElementById("mapnote").textContent = m.cat ? "Counties whose joint risk is significantly similar to (or different from) their neighbours." : (m.worse === "low" ? "Darker shading = lower values (more concern)." : "Darker shading = higher values (more concern).") + " Classes are fifths of the counties shown.";
+  C.forEach((c, i) => {
+    const {p, o} = shapes[i];
+    p.style.fill = m.cat ? CAT[c.cluster] : colour(m, c[m.key], br);
+    p.classList.toggle("dim", !inArea(c));
+    p.classList.toggle("sel", state.sel === i);
+    p.setAttribute("aria-label", `${c.name} County. ${tipText(c)}`);
+    o.style.display = document.getElementById("showprio").checked && c.priority && inArea(c) ? "" : "none";
+  });
+  const lg = document.getElementById("legend"); lg.innerHTML = "";
+  if (m.cat) Object.entries(CAT).forEach(([k, col]) => lg.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${col}"></span>${k}</span>`));
+  else {
+    const edges = [null, ...br, null], lo = m.worse === "low";
+    for (let k = 0; k < 5; k++) {
+      const a = edges[k], b = edges[k + 1];
+      const txt = a === null ? `≤ ${fmt(b, m.d)}` : b === null ? `> ${fmt(a, m.d)}` : `${fmt(a, m.d)} – ${fmt(b, m.d)}`;
+      lg.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${SEQ[lo ? 4 - k : k]}"></span>${txt}</span>`);
+    }
+    lg.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--na) 0 3px,#9aa3ad 3px 4px)"></span>Suppressed or missing</span>`);
+  }
+  tables();
+}
+
+// County profile
+const MED = {}; ["overdose", "suicide", "distress", "mh", "uninsured", "income"].forEach(k => MED[k] = median(C.map(c => c[k])));
+function select(i) {
+  state.sel = i; const c = C[i]; draw();
+  const scored = C.filter(x => x.rank !== null).length;
+  const rows = [["Drug overdose deaths /100k", "overdose", 1], ["Suicides /100k", "suicide", 1], ["Frequent mental distress %", "distress", 1], ["MH providers /100k", "mh", 0], ["Uninsured %", "uninsured", 1], ["Median household income $", "income", 0]]
+    .map(([l, k, d]) => `<tr><td>${l}</td><td class="n">${fmt(c[k], d)}</td><td class="n">${fmt(MED[k], d)}</td></tr>`).join("");
+  document.getElementById("profile").innerHTML = `<h2 class="step"><span class="num">3</span>County profile</h2>
+    <h3>${c.name} County</h3>
+    <div class="tags">${c.app ? '<span class="tag">Appalachian</span>' : ""}${c.priority ? '<span class="tag hot">Priority county</span>' : ""}<span class="tag">${c.cluster}</span></div>
+    <p style="margin:0 0 10px">Joint risk rank <strong>${c.rank ?? "n/a"}</strong> of ${scored} · risk <strong>${c.riskLevel ?? "n/a"}</strong> · service gap <strong>${c.gapLevel ?? "n/a"}</strong><br><span class="muted">Population ${fmt(c.pop, 0)} · Risk score ${fmt(c.risk, 2)}</span></p>
+    <table><thead><tr><th>Measure</th><th class="n">County</th><th class="n">KY median</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// Tables
+function tables() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const byRank = C.map((c, i) => ({c, i})).filter(({c}) => inArea(c)).sort((a, b) => (a.c.rank ?? 999) - (b.c.rank ?? 999));
+  document.querySelector("#prio tbody").innerHTML = byRank.filter(({c}) => c.priority).map(({c, i}) =>
+    `<tr data-i="${i}" tabindex="0"><td>${c.rank}</td><td>${c.name}</td><td class="n">${fmt(c.overdose)}</td><td class="n">${fmt(c.suicide)}</td><td class="n">${fmt(c.distress)}</td><td class="n">${fmt(c.mh, 0)}</td><td>${c.cluster}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">No priority counties in this selection.</td></tr>';
+  document.querySelector("#all tbody").innerHTML = byRank.filter(({c}) => c.name.toLowerCase().includes(q)).map(({c, i}) =>
+    `<tr data-i="${i}" tabindex="0"><td>${c.rank ?? "n/a"}</td><td>${c.name}</td><td class="n">${fmt(c.risk, 2)}</td><td>${c.riskLevel ?? "n/a"}</td><td>${c.gapLevel ?? "n/a"}</td><td class="n">${fmt(c.pop, 0)}</td><td>${c.app ? "Yes" : "No"}</td></tr>`).join("");
+  document.querySelectorAll("tbody tr[data-i]").forEach(tr => { tr.onclick = () => { select(+tr.dataset.i); document.getElementById("profile").scrollIntoView({behavior: "smooth", block: "nearest"}); }; tr.onkeydown = e => { if (e.key === "Enter") tr.onclick(); }; });
+}
+document.getElementById("search").oninput = tables;
+document.getElementById("showprio").onchange = draw;
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { state.area = b.dataset.area; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+
+// CSV download (built in the browser)
+document.getElementById("dl").onclick = () => {
+  const cols = ["fips", "name", "app", "pop", "overdose", "suicide", "distress", "mh", "uninsured", "income", "rural", "risk", "rank", "riskLevel", "gap", "gapLevel", "priority", "cluster"];
+  const csv = [cols.join(",")].concat(C.map(c => cols.map(k => c[k] === null ? "" : `"${String(c[k]).replace(/"/g, '""')}"`).join(","))).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "ky_county_profiles.csv"; a.click();
+};
+
+// Dark mode
+const tb = document.getElementById("theme");
+tb.onclick = () => { const d = document.documentElement.dataset.theme === "dark"; document.documentElement.dataset.theme = d ? "" : "dark"; tb.setAttribute("aria-pressed", !d); tb.textContent = d ? "Dark mode" : "Light mode"; };
+
+draw();
+</script>
+</body>
+</html>
