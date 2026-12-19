@@ -60,10 +60,17 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 .btn{font:inherit;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.ghost{background:transparent;color:var(--accent)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .scroll thead th{position:sticky;top:0;background:var(--card)}
 section.doc h2{font-size:1.25rem;margin:0 0 8px}
 section.doc p,section.doc li{max-width:820px}
+.tabs{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:7px 12px;border-radius:8px}
+.tabs a:hover{color:var(--ink);background:var(--soft)}
+.tabs a[aria-current=page]{background:var(--accent);color:var(--accent-ink)}
+.view[hidden]{display:none}
+.viewhead{margin:4px 0 16px}
+.viewhead h1{font-size:1.6rem;margin:0 0 4px}
 footer{border-top:1px solid var(--line);background:var(--card)}
 footer .bar{font-size:.85rem;color:var(--muted);display:block}
 footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wrap:wrap}
@@ -72,12 +79,13 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="bar">
-  <a class="brand" href="#top"><span>&#9670;</span> Bluegrass Beacon</a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#methodology">Methodology</a><a href="#sources">Data sources</a></nav>
+  <a class="brand" href="#map-view"><span>&#9670;</span> Bluegrass Beacon</a>
+  <nav class="tabs" aria-label="Main"><a href="#map-view" data-tab="map-view">Map</a><a href="#priority" data-tab="priority">Priority counties</a><a href="#counties" data-tab="counties">All counties</a><a href="#about" data-tab="about">About</a><a href="#methodology" data-tab="methodology">Methodology</a><a href="#sources" data-tab="sources">Data sources</a></nav>
   <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
 </div></header>
 
 <main id="main">
+<div class="view" id="map-view">
   <h1 id="top">Where is joint risk highest, and where are services thinnest?</h1>
   <p class="lede">Explore drug overdose deaths, suicide and frequent mental distress across Kentucky's 120 counties, combined into one joint risk score. Counties where high risk meets thin mental health services are flagged as priorities. Everything runs in your browser; nothing you do here is sent anywhere.</p>
   <div class="banner" id="banner" hidden></div>
@@ -102,20 +110,27 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
       <svg id="map" role="img" aria-labelledby="maptitle"></svg>
       <div id="tip" role="status"></div>
       <div class="legend" id="legend"></div>
-      <p class="muted" style="margin-bottom:0">Dashed outline: priority county (high joint risk and a large service gap). Select a county for its profile. A table of all counties is below the map.</p>
+      <p class="muted" style="margin-bottom:0">Dashed outline: priority county (high joint risk and a large service gap). Select a county for its profile. Use the tabs above for the priority and all-county tables.</p>
     </div>
     <aside class="card profile" id="profile" aria-live="polite">
       <h2 class="step"><span class="num">3</span>County profile</h2>
       <p class="muted">Select a county on the map or in the table.</p>
     </aside>
   </div>
+</div>
 
+<div class="view" id="priority" hidden>
+  <div class="viewhead"><h1>Priority counties</h1></div>
   <div class="card">
     <h2 class="step"><span class="num">4</span>Priority counties</h2>
     <p class="muted" style="margin-top:-6px">Counties in the top third for joint risk <em>and</em> the top third for service gap, ordered by joint risk.</p>
     <div class="scroll"><table id="prio"><thead><tr><th>Rank</th><th>County</th><th class="n">Overdose /100k</th><th class="n">Suicide /100k</th><th class="n">Distress %</th><th class="n">MH providers /100k</th><th>Cluster</th></tr></thead><tbody></tbody></table></div>
   </div>
 
+</div>
+
+<div class="view" id="counties" hidden>
+  <div class="viewhead"><h1>All counties</h1></div>
   <div class="card">
     <div class="row">
       <h2 class="step" style="margin:0"><span class="num">5</span>All counties</h2>
@@ -127,14 +142,16 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <div class="scroll"><table id="all"><thead><tr><th>Rank</th><th>County</th><th class="n">Risk score</th><th>Risk</th><th>Service gap</th><th class="n">Population</th><th>Appalachian</th></tr></thead><tbody></tbody></table></div>
   </div>
 
-  <section class="card doc" id="about">
+</div>
+
+  <section class="card doc view" id="about" hidden>
     <h2>About</h2>
     <p>This tool supports public health agencies, opioid settlement administrators and researchers who need to decide where to focus screening, outreach and integrated mental health and substance use services. It looks at three linked harms together, because mental health conditions, suicide and opioid harm share risk factors and often occur in the same people and places.</p>
     <p>It describes counties, not people. It is for planning and research, and is not for decisions about individual patients.</p>
     <div class="author" id="author" hidden></div>
   </section>
 
-  <section class="card doc" id="methodology">
+  <section class="card doc view" id="methodology" hidden>
     <h2>Methodology</h2>
     <ol>
       <li><strong>Joint risk score.</strong> Drug overdose deaths per 100,000, suicides per 100,000 and the percentage of adults with frequent mental distress are each converted to a z-score (distance from the Kentucky county average in standard deviations). The joint risk score is their average. A county needs at least two of the three measures; small counts are suppressed at source, so some rural counties use two.</li>
@@ -145,7 +162,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <p class="muted">Limitations: county rates for small populations are unstable; the measures come from different years; a z-score average gives the three harms equal weight; and areas of high risk can contain people at low risk, and the reverse.</p>
   </section>
 
-  <section class="card doc" id="sources">
+  <section class="card doc view" id="sources" hidden>
     <h2>Data sources</h2>
     <ul>
       <li>County measures: <span id="srclabel"></span>. Drug overdose deaths and suicides come from the National Center for Health Statistics (National Vital Statistics System); frequent mental distress from CDC's Behavioral Risk Factor Surveillance System; mental health providers from the CMS National Provider Identification file; uninsurance and income from the U.S. Census Bureau.</li>
@@ -156,7 +173,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 </main>
 
 <footer><div class="bar">
-  <ul><li><a href="#about">About</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#sources">Data sources</a></li></ul>
+  <ul><li><a href="#map-view">Map</a></li><li><a href="#about">About</a></li><li><a href="#methodology">Methodology</a></li><li><a href="#sources">Data sources</a></li></ul>
   <span id="foot"></span>
 </div></footer>
 
@@ -285,7 +302,7 @@ function tables() {
     `<tr data-i="${i}" tabindex="0"><td>${c.rank}</td><td>${c.name}</td><td class="n">${fmt(c.overdose)}</td><td class="n">${fmt(c.suicide)}</td><td class="n">${fmt(c.distress)}</td><td class="n">${fmt(c.mh, 0)}</td><td>${c.cluster}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">No priority counties in this selection.</td></tr>';
   document.querySelector("#all tbody").innerHTML = byRank.filter(({c}) => c.name.toLowerCase().includes(q)).map(({c, i}) =>
     `<tr data-i="${i}" tabindex="0"><td>${c.rank ?? "n/a"}</td><td>${c.name}</td><td class="n">${fmt(c.risk, 2)}</td><td>${c.riskLevel ?? "n/a"}</td><td>${c.gapLevel ?? "n/a"}</td><td class="n">${fmt(c.pop, 0)}</td><td>${c.app ? "Yes" : "No"}</td></tr>`).join("");
-  document.querySelectorAll("tbody tr[data-i]").forEach(tr => { tr.onclick = () => { select(+tr.dataset.i); document.getElementById("profile").scrollIntoView({behavior: "smooth", block: "nearest"}); }; tr.onkeydown = e => { if (e.key === "Enter") tr.onclick(); }; });
+  document.querySelectorAll("tbody tr[data-i]").forEach(tr => { tr.onclick = () => { location.hash = "map-view"; select(+tr.dataset.i); setTimeout(() => document.getElementById("profile").scrollIntoView({behavior: "smooth", block: "nearest"}), 50); }; tr.onkeydown = e => { if (e.key === "Enter") tr.onclick(); }; });
 }
 document.getElementById("search").oninput = tables;
 document.getElementById("showprio").onchange = draw;
@@ -303,6 +320,16 @@ const tb = document.getElementById("theme");
 tb.onclick = () => { const d = document.documentElement.dataset.theme === "dark"; document.documentElement.dataset.theme = d ? "" : "dark"; tb.setAttribute("aria-pressed", !d); tb.textContent = d ? "Dark mode" : "Light mode"; };
 
 draw();
+
+function showView() {
+  const ids = ["map-view","priority","counties","about","methodology","sources"];
+  let id = location.hash.slice(1); if (!ids.includes(id)) id = "map-view";
+  ids.forEach(v => { document.getElementById(v).hidden = v !== id; });
+  document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showView);
+showView();
 </script>
 </body>
 </html>
