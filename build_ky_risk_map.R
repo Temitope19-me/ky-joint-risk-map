@@ -1,4 +1,4 @@
-# Kentucky Joint Risk Map
+# Bluegrass Beacon (formerly the Kentucky Joint Risk Map)
 # Builds a self-contained web page (index.html) mapping the joint risk of
 # mental distress, suicide and drug overdose across Kentucky's 120 counties,
 # and flags counties where high risk meets thin mental health services.

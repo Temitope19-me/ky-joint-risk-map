@@ -1,6 +1,8 @@
-# KY Joint Risk Map
+# Bluegrass Beacon
 
-Live site: https://kyjointrisk.org
+Mapping overdose, suicide and mental distress across Kentucky's 120 counties.
+
+Live site: https://bluegrassbeacon.org
 
 Project lead and maintainer: Ruth Temitope Abioye, MPH (abioyeruth13@gmail.com)
 
@@ -16,7 +18,7 @@ where high risk meets thin mental health services.
 - `index.html`: the finished page that the website shows.
 - `ky_county_profiles.csv`: every county's measures, scores, ranks and flags.
 - `ruth_photo.jpg`: photo used on the About card.
-- `CNAME`: tells GitHub Pages to use the kyjointrisk.org address. Do not delete.
+- `CNAME`: tells GitHub Pages to use the bluegrassbeacon.org address. Do not delete.
 
 ## Run it
 
@@ -34,7 +36,7 @@ To use a newer release, change `CHR_YEAR` and `CHR_URL` in Step 2 of the script.
 
 ## Update the live site
 
-The site is published with GitHub Pages from the `main` branch, root folder, at https://kyjointrisk.org.
+The site is published with GitHub Pages from the `main` branch, root folder, at https://bluegrassbeacon.org.
 
 1. Run the script (see above).
 2. Upload the new `docs/index.html` and `docs/ky_county_profiles.csv` to the top level of this repository

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kentucky Joint Risk Map</title>
+<title>Bluegrass Beacon | Overdose, suicide and mental distress across Kentucky</title>
 <style>
 :root{--bg:#f7f8fa;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#dde1e6;--accent:#1f4e79;--accent-ink:#fff;--soft:#eef3f8;--warn:#8a5a00;--warn-bg:#fff5e0;--focus:#f2b705;--na:#eceff2}
 [data-theme=dark]{--bg:#121417;--card:#1b1f24;--ink:#e8eaed;--muted:#a3abb5;--line:#2e343b;--accent:#8fb3d3;--accent-ink:#0e1a26;--soft:#1f2933;--warn:#f2c46b;--warn-bg:#2e2615;--na:#2a2f35}
@@ -72,7 +72,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="bar">
-  <a class="brand" href="#top"><span>&#9670;</span> KY Joint Risk Map</a>
+  <a class="brand" href="#top"><span>&#9670;</span> Bluegrass Beacon</a>
   <nav aria-label="Main"><a href="#about">About</a><a href="#methodology">Methodology</a><a href="#sources">Data sources</a></nav>
   <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
 </div></header>
@@ -185,7 +185,7 @@ let state = {measure: "risk", area: "all", sel: null};
 if (DATA.sample) { const b = document.getElementById("banner"); b.hidden = false; b.textContent = "You are viewing SAMPLE DATA. The values are fictional and only show how the tool works. Run the build script with internet access to load the County Health Rankings data."; }
 document.getElementById("srclabel").textContent = DATA.label;
 document.getElementById("moran").textContent = DATA.moran + " for the joint risk score.";
-document.getElementById("foot").textContent = `KY Joint Risk Map version ${DATA.version}${DATA.author && DATA.author.name ? " · Maintained by " + DATA.author.name : ""} · Built ${DATA.built} · Data: ${DATA.label}. For planning and research, not individual clinical decisions.`;
+document.getElementById("foot").textContent = `Bluegrass Beacon version ${DATA.version}${DATA.author && DATA.author.name ? " · Maintained by " + DATA.author.name : ""} · Built ${DATA.built} · Data: ${DATA.label}. For planning and research, not individual clinical decisions.`;
 
 // Project lead card
 if (DATA.author && DATA.author.name) {
