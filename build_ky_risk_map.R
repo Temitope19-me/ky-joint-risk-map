@@ -25,10 +25,11 @@ CHR_YEAR    <- 2025
 CHR_URL     <- "https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025_v3.csv"
 CHR_FILE    <- basename(CHR_URL)
 OUT_DIR     <- "docs"
-APP_VERSION <- "0.1.1"
+APP_VERSION <- "0.3.0"
+SUPP_FILE   <- "analytic_supplement_20260325.csv"  # CHR&R March 2026 supplemental release (optional)
 AUTHOR_NAME  <- "Ruth Temitope Abioye, MPH"
 AUTHOR_ROLE  <- "Project lead and maintainer"
-AUTHOR_TITLE <- "Public Health Researcher (Behavioral Health and Substance Use)"
+AUTHOR_TITLE <- "Public Health Researcher (Behavioral Health and Substance Use) | MPH (Distinction), University of Dundee | Commonwealth Shared Scholar"
 AUTHOR_EMAIL <- "abioyeruth13@gmail.com"
 AUTHOR_PHOTO <- "ruth_photo.jpg"
 dir.create(OUT_DIR, showWarnings = FALSE)
@@ -137,6 +138,74 @@ dat <- within(dat, {
 })
 ky <- merge(ky, dat, by = "fips", all.x = TRUE)
 
+# Step 6b: Add 95% confidence intervals, death counts and the Kentucky and U.S. benchmarks
+#          (used in county profiles and comparisons; skipped for sample data)
+YEARS <- list(overdose = "2020-2022", suicide = "2018-2022", distress = "2022", mh = "2024",
+              uninsured = "2022", income = "2023", rural = "2020", pop = "2023")
+read_extras <- function() {
+  codes <- as.character(read.csv(CHR_FILE, skip = 1, nrows = 1, header = FALSE)[1, ])
+  d <- read.csv(CHR_FILE, skip = 2, header = FALSE, colClasses = "character")
+  names(d) <- codes
+  num <- function(v) suppressWarnings(as.numeric(v))
+  scale <- c(v138 = 1, v161 = 1, v145 = 100, v062 = 1e5, v085 = 100, v063 = 1)
+  key   <- c(v138 = "overdose", v161 = "suicide", v145 = "distress", v062 = "mh", v085 = "uninsured", v063 = "income")
+  bench <- function(f) { row <- d[d$fipscode == f, ]; setNames(lapply(names(key), function(k)
+    round(num(row[[paste0(k, "_rawvalue")]]) * scale[[k]], 1)), key) }
+  kyc <- d[d$state == "KY" & !grepl("000$", d$fipscode), ]
+  ext <- lapply(seq_len(nrow(kyc)), function(i) {
+    g <- function(k, s) round(num(kyc[[paste0(k, "_", s)]][i]) * scale[[k]], 1)
+    list(fips = kyc$fipscode[i],
+         overdose = list(lo = g("v138", "cilow"), hi = g("v138", "cihigh"), n = num(kyc$v138_numerator[i])),
+         suicide  = list(lo = g("v161", "cilow"), hi = g("v161", "cihigh"), n = num(kyc$v161_numerator[i])),
+         distress = list(lo = g("v145", "cilow"), hi = g("v145", "cihigh")))
+  })
+  st <- d[grepl("000$", d$fipscode) & d$fipscode != "00000", ]
+  states <- lapply(seq_len(nrow(st)), function(i) {
+    g <- function(k) round(num(st[[paste0(k, "_rawvalue")]][i]) * scale[[k]], 1)
+    list(abbr = st$state[i], name = st$county[i], overdose = g("v138"), suicide = g("v161"),
+         distress = g("v145"), mh = g("v062"), uninsured = g("v085"), income = g("v063"))
+  })
+  list(ky = bench("21000"), us = bench("00000"), ext = setNames(ext, kyc$fipscode), states = states)
+}
+EXTRAS <- if (is_sample) NULL else tryCatch(read_extras(), error = function(e) NULL)
+
+# Step 6c: Update to the March 2026 supplemental release where it has newer data.
+#          Overdose deaths 2021-2023, suicides 2019-2023, providers 2025, uninsured 2023.
+#          Kentucky has no 2023 frequent mental distress estimates in the supplement, so 2022 is kept.
+#          The 2025-release values are kept as "previous" so the page can show the change.
+PREV <- NULL; PREV_BENCH <- NULL; SUPP_USED <- FALSE
+if (!is_sample && file.exists(SUPP_FILE)) {
+  s <- read.csv(SUPP_FILE, header = TRUE, colClasses = "character", check.names = FALSE)
+  num <- function(v) suppressWarnings(as.numeric(v))
+  upd <- c(overdose = "v138", suicide = "v161", mh = "v062", uninsured = "v085")
+  scl <- c(v138 = 1, v161 = 1, v062 = 1e5, v085 = 100)
+  col <- c(overdose = "overdose", suicide = "suicide", mh = "mh_providers", uninsured = "uninsured")
+  m <- match(ky$fips, s$fipscode)
+  PREV_BENCH <- if (is.null(EXTRAS)) NULL else lapply(list(ky = EXTRAS$ky, us = EXTRAS$us), function(x) x[c("overdose", "suicide", "mh", "uninsured")])
+  PREV <- data.frame(fips = ky$fips, overdose = ky$overdose, suicide = ky$suicide, mh = ky$mh_providers, uninsured = ky$uninsured)
+  for (k in names(upd)) {
+    code <- upd[[k]]
+    ky[[col[[k]]]] <- round(num(s[[paste0(code, "_rawvalue")]][m]) * scl[[code]], 3)
+    if (!is.null(EXTRAS) && k %in% c("overdose", "suicide")) for (i in seq_along(ky$fips)) {
+      f <- ky$fips[i]; j <- m[i]
+      EXTRAS$ext[[f]][[k]] <- list(lo = round(num(s[[paste0(code, "_cilow")]][j]) * scl[[code]], 1),
+                                   hi = round(num(s[[paste0(code, "_cihigh")]][j]) * scl[[code]], 1),
+                                   n = num(s[[paste0(code, "_numerator")]][j]))
+    }
+    if (!is.null(EXTRAS)) {
+      for (g in c("ky", "us")) { f <- if (g == "ky") "21000" else "00000"
+        EXTRAS[[g]][[k]] <- round(num(s[[paste0(code, "_rawvalue")]][s$fipscode == f]) * scl[[code]], 1) }
+      for (i in seq_along(EXTRAS$states)) { a <- EXTRAS$states[[i]]$abbr
+        v <- num(s[[paste0(code, "_rawvalue")]][s$state == a & grepl("000$", s$fipscode)])
+        if (length(v) == 1) EXTRAS$states[[i]][[k]] <- round(v * scl[[code]], 1) }
+    }
+  }
+  YEARS$overdose <- "2021-2023"; YEARS$suicide <- "2019-2023"; YEARS$mh <- "2025"; YEARS$uninsured <- "2023"
+  PREV_YEARS <- list(overdose = "2020-2022", suicide = "2018-2022", mh = "2024", uninsured = "2022")
+  DATA_LABEL <- sprintf("County Health Rankings & Roadmaps, %d release with the March 2026 supplemental update", CHR_YEAR)
+  SUPP_USED <- TRUE
+}
+
 # Step 7: Joint risk score = average of the z-scores for overdose deaths, suicide
 #         and frequent mental distress (needs at least 2 of the 3 measures).
 #         Service gap score = average z-score of low provider supply and uninsurance
@@ -208,12 +277,18 @@ recs <- lapply(seq_len(nrow(ky)), function(i) {
        mh = round(r$mh_providers, 1), uninsured = r$uninsured, income = r$income,
        rural = r$rural, risk = r$risk_score, rank = r$risk_rank, riskLevel = r$risk_level,
        gap = r$service_gap, gapLevel = r$service_level, priority = r$priority,
-       cluster = r$cluster, d = paths[i])
+       cluster = r$cluster,
+       prev = if (is.null(PREV)) NULL else as.list(PREV[PREV$fips == r$fips, c("overdose", "suicide", "mh", "uninsured")]),
+       ci = if (is.null(EXTRAS)) NULL else EXTRAS$ext[[r$fips]], d = paths[i])
 })
 photo <- if (file.exists(AUTHOR_PHOTO)) paste0("data:image/jpeg;base64,",
   jsonlite::base64_enc(readBin(AUTHOR_PHOTO, "raw", file.size(AUTHOR_PHOTO)))) else ""
 json <- toJSON(list(counties = recs, w = W, h = H, sample = is_sample, label = DATA_LABEL,
-                    moran = global_I, version = APP_VERSION,
+                    moran = global_I, version = APP_VERSION, years = YEARS,
+                    prevYears = if (SUPP_USED) PREV_YEARS else NULL,
+                    prevBench = PREV_BENCH,
+                    bench = if (is.null(EXTRAS)) NULL else list(ky = EXTRAS$ky, us = EXTRAS$us),
+                    states = if (is.null(EXTRAS)) NULL else EXTRAS$states,
                     author = list(name = AUTHOR_NAME, role = AUTHOR_ROLE, title = AUTHOR_TITLE, email = AUTHOR_EMAIL, photo = photo),
                     built = format(Sys.Date(), "%d %B %Y")),
                auto_unbox = TRUE, na = "null", digits = NA)
