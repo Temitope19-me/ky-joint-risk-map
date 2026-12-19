@@ -44,6 +44,9 @@ svg{width:100%;height:auto;display:block}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:.85rem;display:none;white-space:nowrap;z-index:5}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin-top:10px}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.author{display:flex;gap:16px;align-items:center;margin:14px 0 4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);max-width:620px}
+.author img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.author strong{display:block;font-size:1.05rem}
 .profile h3{margin:0 0 2px;font-size:1.3rem}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
 .tag{font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
@@ -128,6 +131,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <h2>About</h2>
     <p>This tool supports public health agencies, opioid settlement administrators and researchers who need to decide where to focus screening, outreach and integrated mental health and substance use services. It looks at three linked harms together, because mental health conditions, suicide and opioid harm share risk factors and often occur in the same people and places.</p>
     <p>It describes counties, not people. It is for planning and research, and is not for decisions about individual patients.</p>
+    <div class="author" id="author" hidden></div>
   </section>
 
   <section class="card doc" id="methodology">
@@ -181,7 +185,16 @@ let state = {measure: "risk", area: "all", sel: null};
 if (DATA.sample) { const b = document.getElementById("banner"); b.hidden = false; b.textContent = "You are viewing SAMPLE DATA. The values are fictional and only show how the tool works. Run the build script with internet access to load the County Health Rankings data."; }
 document.getElementById("srclabel").textContent = DATA.label;
 document.getElementById("moran").textContent = DATA.moran + " for the joint risk score.";
-document.getElementById("foot").textContent = `KY Joint Risk Map version ${DATA.version} · Built ${DATA.built} · Data: ${DATA.label}. For planning and research, not individual clinical decisions.`;
+document.getElementById("foot").textContent = `KY Joint Risk Map version ${DATA.version}${DATA.author && DATA.author.name ? " · Maintained by " + DATA.author.name : ""} · Built ${DATA.built} · Data: ${DATA.label}. For planning and research, not individual clinical decisions.`;
+
+// Project lead card
+if (DATA.author && DATA.author.name) {
+  const a = DATA.author, box = document.getElementById("author");
+  box.hidden = false;
+  box.innerHTML = (a.photo ? `<img src="${a.photo}" alt="Photo of ${a.name}">` : "") +
+    `<div><strong>${a.name}</strong><span class="muted">${a.role}${a.title ? "<br>" + a.title : ""}</span>` +
+    (a.email ? `<br><a href="mailto:${a.email}">${a.email}</a>` : "") + `</div>`;
+}
 
 // Measure menu
 const sel = document.getElementById("measure");

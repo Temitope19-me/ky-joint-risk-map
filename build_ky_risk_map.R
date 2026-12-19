@@ -25,7 +25,12 @@ CHR_YEAR    <- 2025
 CHR_URL     <- "https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025_v3.csv"
 CHR_FILE    <- basename(CHR_URL)
 OUT_DIR     <- "docs"
-APP_VERSION <- "0.1.0"
+APP_VERSION <- "0.1.1"
+AUTHOR_NAME  <- "Ruth Temitope Abioye, MPH"
+AUTHOR_ROLE  <- "Project lead and maintainer"
+AUTHOR_TITLE <- "Public Health Researcher (Behavioral Health and Substance Use)"
+AUTHOR_EMAIL <- "abioyeruth13@gmail.com"
+AUTHOR_PHOTO <- "ruth_photo.jpg"
 dir.create(OUT_DIR, showWarnings = FALSE)
 set.seed(2026)
 
@@ -195,7 +200,7 @@ to_path <- function(g) {
 paths <- vapply(st_geometry(geo), function(g) to_path(st_cast(g, "MULTIPOLYGON")), character(1))
 centroids <- st_coordinates(st_point_on_surface(st_geometry(geo)))
 
-# Step 11: Package the data for the page as JSON
+# Step 11: Package the data (and the project lead's details and photo) for the page as JSON
 recs <- lapply(seq_len(nrow(ky)), function(i) {
   r <- st_drop_geometry(ky)[i, ]
   list(fips = r$fips, name = r$county, app = r$appalachian, pop = r$population,
@@ -205,8 +210,11 @@ recs <- lapply(seq_len(nrow(ky)), function(i) {
        gap = r$service_gap, gapLevel = r$service_level, priority = r$priority,
        cluster = r$cluster, d = paths[i])
 })
+photo <- if (file.exists(AUTHOR_PHOTO)) paste0("data:image/jpeg;base64,",
+  jsonlite::base64_enc(readBin(AUTHOR_PHOTO, "raw", file.size(AUTHOR_PHOTO)))) else ""
 json <- toJSON(list(counties = recs, w = W, h = H, sample = is_sample, label = DATA_LABEL,
                     moran = global_I, version = APP_VERSION,
+                    author = list(name = AUTHOR_NAME, role = AUTHOR_ROLE, title = AUTHOR_TITLE, email = AUTHOR_EMAIL, photo = photo),
                     built = format(Sys.Date(), "%d %B %Y")),
                auto_unbox = TRUE, na = "null", digits = NA)
 
