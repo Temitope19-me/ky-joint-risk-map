@@ -876,15 +876,7 @@ const monthNum = v => { const n = Number(v); if (n >= 1 && n <= 12) return n; co
 async function loadLive() {
   const base = "https://data.cdc.gov/resource/gb4e-yj24.json";
   try {
-    const probe = await (await fetch(base + "?$limit=1")).json();
-    if (!Array.isArray(probe) || !probe.length) return;
-    const keys = Object.keys(probe[0]);
-    const kSt = keys.find(k => /st_?abbr/i.test(k)) || keys.find(k => /state/i.test(k) && String(probe[0][k]).length === 2);
-    const kF = keys.find(k => /fips/i.test(k) && !/st/i.test(k)) || keys.find(k => /fips/i.test(k));
-    const kY = keys.find(k => /^year$/i.test(k)), kM = keys.find(k => /^month$/i.test(k));
-    const kN = keys.find(k => /provisional/i.test(k) && /overdose|death|count/i.test(k)) || keys.find(k => /overdose/i.test(k));
-    const kAsOf = keys.find(k => /as_of/i.test(k));
-    if (!kSt || !kF || !kY || !kM || !kN) return;
+    const kSt = "st_abbrev", kF = "fips", kY = "year", kM = "month", kN = "provisional_drug_overdose", kAsOf = "data_as_of";
     const rows = await (await fetch(`${base}?${kSt}=KY&$order=${kY} DESC&$limit=20000`)).json();
     if (!Array.isArray(rows) || !rows.length) return;
     const pk = r => Number(r[kY]) * 100 + monthNum(r[kM]);
@@ -922,13 +914,7 @@ async function loadLive() {
 async function loadStateSeries() {
   const base = "https://data.cdc.gov/resource/xkb8-kh2a.json";
   try {
-    const probe = await (await fetch(base + "?$limit=1")).json();
-    if (!Array.isArray(probe) || !probe.length) throw 0;
-    const keys = Object.keys(probe[0]);
-    const kS = keys.find(k => /^state$/i.test(k)) || keys.find(k => /state/i.test(k) && !/name/i.test(k));
-    const kI = keys.find(k => /indicator/i.test(k)), kV = keys.find(k => /^data_value$/i.test(k)) || keys.find(k => /value/i.test(k) && !/predicted/i.test(k));
-    const kY = keys.find(k => /^year$/i.test(k)), kM = keys.find(k => /^month$/i.test(k));
-    if (!kS || !kI || !kV || !kY || !kM) throw 0;
+    const kS = "state", kI = "indicator", kV = "data_value", kY = "year", kM = "month";
     const q = `${base}?$where=${encodeURIComponent(`${kS} in('KY','US') AND ${kI}='Number of Drug Overdose Deaths'`)}&$limit=5000`;
     const rows = await (await fetch(q)).json();
     if (!Array.isArray(rows) || !rows.length) throw 0;
