@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bluegrass Beacon | Overdose, suicide and mental distress across Kentucky</title>
-<meta name="description" content="Bluegrass Beacon maps drug overdose deaths, suicide and frequent mental distress across Kentucky's 120 counties, flags where high risk meets thin mental health services, and lets you compare counties with Kentucky and the U.S.">
+<meta name="description" content="Bluegrass Beacon maps drug overdose deaths, suicide and frequent mental distress across Kentucky's 120 counties, flags where high risk meets limited mental health services, and lets you compare counties with Kentucky and the U.S.">
 <style>
 :root{--bg:#f3f6f9;--card:#fff;--ink:#14202b;--muted:#556170;--line:#dbe2e9;--accent:#0f4c75;--accent-ink:#fff;--soft:#e8f1f7;--teal:#0e8a7e;--od:#c8384a;--su:#6f42a8;--di:#d98a12;--sv:#0e8a7e;--warn:#8a5a00;--warn-bg:#fff5e0;--focus:#f2b705;--na:#eceff2;--hot:#9e2a2b;--good:#2f6690}
 [data-theme=dark]{--bg:#10151b;--card:#18212b;--ink:#e8eaed;--muted:#a3abb5;--line:#2c3742;--accent:#7fb8e0;--accent-ink:#0b1722;--soft:#1d2a36;--teal:#3cc4b4;--od:#f07080;--su:#b18be6;--di:#f2b04c;--sv:#3cc4b4;--warn:#f2c46b;--warn-bg:#2e2615;--na:#2a2f35;--hot:#e07a7b;--good:#8fb3d3}
@@ -29,6 +29,7 @@ header{background:var(--card)}
 .brand.big svg{width:46px;height:46px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .brand.big svg circle{fill:#f5b335}
 .brand.big svg path{fill:#0f3d5e}
+.navbar .toggle{color:#fff;border-color:rgba(255,255,255,.45);font-weight:600}
 .navbar .tabs{flex:1;justify-content:flex-end;gap:10px;flex-wrap:nowrap}
 .tabs .dd{position:relative}
 .tabs .ddbtn{font:inherit;cursor:pointer;color:#fff;font-size:.98rem;font-weight:700;padding:9px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
@@ -190,12 +191,8 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="navrow"><div class="bar navbar"><a class="brand big" href="#home" aria-label="Bluegrass Beacon home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--accent)"/><path d="M16 6l3.2 7.2 7.8.6-6 5 1.9 7.7L16 22.4 9.1 26.5l1.9-7.7-6-5 7.8-.6z" fill="var(--accent-ink)"/></svg>Bluegrass Beacon</a><nav class="tabs" aria-label="Main"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#help" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>How to use</span></a><div class="dd" data-group="explore"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Explore</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="#charts" data-tab="charts"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Charts</span></a><a href="#trends" data-tab="trends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trends</span></a><a href="#states" data-tab="states"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>KY vs states</span></a></div></div><div class="dd" data-group="counties"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span>Counties</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#priority" data-tab="priority"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span>Priority counties</span></a><a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>Compare counties</span></a><a href="#counties" data-tab="counties"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/></svg><span>All counties</span></a></div></div><div class="dd" data-group="info"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About &amp; methods</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About</span></a><a href="#methodology" data-tab="methodology"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/></svg><span>Methodology</span></a><a href="#sources" data-tab="sources"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Data sources</span></a></div></div></nav></div></div>
-<header><div class="bar">
-  
-  <span class="tagline">Overdose, suicide and mental distress across Kentucky's 120 counties</span>
-  <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
-</div>
+<div class="navrow"><div class="bar navbar"><a class="brand big" href="#home" aria-label="Bluegrass Beacon home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--accent)"/><path d="M16 6l3.2 7.2 7.8.6-6 5 1.9 7.7L16 22.4 9.1 26.5l1.9-7.7-6-5 7.8-.6z" fill="var(--accent-ink)"/></svg>Bluegrass Beacon</a><nav class="tabs" aria-label="Main"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#help" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>How to use</span></a><div class="dd" data-group="explore"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Explore</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="#charts" data-tab="charts"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Charts</span></a><a href="#trends" data-tab="trends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trends</span></a><a href="#states" data-tab="states"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>KY vs states</span></a></div></div><div class="dd" data-group="counties"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span>Counties</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#priority" data-tab="priority"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span>Priority counties</span></a><a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>Compare counties</span></a><a href="#counties" data-tab="counties"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="4" cy="6" r=".6"/></svg><span>All counties</span></a></div></div><div class="dd" data-group="info"><button type="button" class="ddbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About &amp; methods</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddmenu" role="menu"><a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>About</span></a><a href="#methodology" data-tab="methodology"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/></svg><span>Methodology</span></a><a href="#sources" data-tab="sources"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Data sources</span></a></div></div></nav><button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button></div></div>
+<header>
 
 <div class="status"><div class="bar" id="status"></div></div>
 </header>
@@ -209,7 +206,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <div class="hero">
     <div class="card herobox" style="margin:0;padding:28px 28px">
       <h1>See where overdose, suicide and mental distress overlap in Kentucky, and where help is hardest to reach.</h1>
-      <p class="lede">Bluegrass Beacon brings three linked harms into one county-level view for all 120 Kentucky counties, compares each county with Kentucky and the United States, and flags counties where high risk meets thin mental health services. Free, open source, and everything runs in your browser.</p>
+      <p class="lede">Bluegrass Beacon brings three linked harms into one county-level view for all 120 Kentucky counties, compares each county with Kentucky and the United States, and flags counties where high risk meets limited mental health services. It is free and open source, and it runs in your web browser.</p>
       <div class="cta"><a class="btn" href="#map">Open the map</a><a class="btn ghost" href="#help">How to use</a><a class="btn ghost" href="#states">Kentucky vs other states</a></div>
     </div>
     <aside class="card example" style="margin:0" id="example"></aside>
@@ -231,13 +228,13 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <h2 style="font-size:1.25rem;margin:0 0 12px">How to use Bluegrass Beacon <a href="#help" style="font-size:.9rem;font-weight:500">Full guide →</a></h2>
     <div class="how">
       <div><span class="num">1</span><div><strong>Explore the map</strong><p class="muted">Choose a measure, filter to Appalachian counties, and select any county to see its profile with 95% confidence intervals.</p></div></div>
-      <div><span class="num">2</span><div><strong>Compare and prioritise</strong><p class="muted">Put up to three counties side by side with Kentucky and the U.S., and review the counties where high risk meets a large service gap.</p></div></div>
+      <div><span class="num">2</span><div><strong>Compare and prioritize</strong><p class="muted">Put up to three counties side by side with Kentucky and the U.S., and review the counties where high risk meets a large service gap.</p></div></div>
       <div><span class="num">3</span><div><strong>Download and share</strong><p class="muted">Download the county data as CSV, copy a link to any county, or print a county profile for a meeting or grant application.</p></div></div>
     </div>
   </div>
 
   <div class="card">
-    <h2 style="font-size:1.25rem;margin:0 0 8px">Built to be checked</h2>
+    <h2 style="font-size:1.25rem;margin:0 0 8px">Every figure can be checked</h2>
     <p style="margin:0 0 8px;max-width:860px">Every figure comes from public sources: County Health Rankings &amp; Roadmaps (built on National Center for Health Statistics mortality files, CDC's Behavioral Risk Factor Surveillance System, CMS provider files and U.S. Census Bureau estimates) and the Appalachian Regional Commission. The methods are published in full, and the open-source R code rebuilds this site from the raw data.</p>
     <p style="margin:0"><a href="#methodology">See the full methodology →</a> &nbsp; <a href="#sources">See where the data come from →</a> &nbsp; <a href="#cite">Cite this tool →</a></p>
   </div>
@@ -256,7 +253,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
         <tr><td><a href="#map">Map</a></td><td>Where in Kentucky is risk highest?</td><td>Pick a measure from the "Measure" list. Click a county, or choose it in "Find a county", to open its profile.</td></tr>
         <tr><td><a href="#charts">Charts</a></td><td>Which counties stand out, and does risk line up with service shortages?</td><td>Change the measure on the top chart. Hover over a bar or dot for its value; click it to open that county.</td></tr>
         <tr><td><a href="#trends">Trends</a></td><td>Is the situation getting better or worse?</td><td>See how each measure changed between the last two data releases, and follow overdose deaths month by month over five years (CDC, loaded live).</td></tr>
-        <tr><td><a href="#states">KY vs states</a></td><td>How does Kentucky rank nationally?</td><td>Pick a measure to rank all 50 states and DC. Kentucky is red; its seven neighbouring states are teal.</td></tr>
+        <tr><td><a href="#states">KY vs states</a></td><td>How does Kentucky rank nationally?</td><td>Pick a measure to rank all 50 states and DC. Kentucky is red; its seven neighboring states are teal.</td></tr>
         <tr><td><a href="#priority">Priority counties</a></td><td>Where should outreach and services go first?</td><td>Review the <span class="nprio"></span> counties with high joint risk and a large service gap. Click a column title to sort.</td></tr>
         <tr><td><a href="#compare">Compare counties</a></td><td>How do specific counties compare?</td><td>Choose up to three counties; they appear beside Kentucky and the U.S. Download or print the table.</td></tr>
         <tr><td><a href="#counties">All counties</a></td><td>What are the figures for every county?</td><td>Search by name, sort any column, and download all 120 counties as a CSV file.</td></tr>
@@ -271,8 +268,8 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
       <ul style="margin:6px 0 0;padding-left:20px">
         <li><b>Darker blue = more concern.</b> For providers and income, darker means <i>fewer</i> providers or <i>lower</i> income.</li>
         <li><b>Dashed outline</b> = priority county.</li>
-        <li><b>Grey hatching</b> = value suppressed by the source because of small numbers (fewer than 10 deaths).</li>
-        <li><b>Hot spots</b> (choose "Hot spots" in the Measure list): dark red counties have high risk <i>and</i> high-risk neighbours.</li>
+        <li><b>Gray hatching</b> = value suppressed by the source because of small numbers (fewer than 10 deaths).</li>
+        <li><b>Hot spots</b> (choose "Hot spots" in the Measure list): dark red counties have high risk <i>and</i> high-risk neighbors.</li>
         <li><b>Appalachian only</b> fades the other 66 counties so you can focus on the region.</li>
       </ul>
     </div>
@@ -281,7 +278,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
       <ul style="margin:6px 0 0;padding-left:20px">
         <li><b>Rank</b>: 1 = highest joint risk in Kentucky.</li>
         <li><b>95% CI</b>: the range the true rate probably falls in. If it includes the Kentucky value, the county is not clearly different from the state as a whole.</li>
-        <li><b>Dot chart</b>: blue dot = the county, dark line = Kentucky, grey line = U.S., grey bar = the range across all Kentucky counties.</li>
+        <li><b>Dot chart</b>: blue dot = the county, dark line = Kentucky, gray line = U.S., gray bar = the range across all Kentucky counties.</li>
         <li><b>Buttons</b>: add the county to a comparison, copy a link to it, or print the profile.</li>
       </ul>
     </div>
@@ -290,7 +287,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <h2 class="ct">Tips</h2>
     <ul style="margin:6px 0 0;padding-left:20px">
       <li>Every county has its own link. For example, <code>bluegrassbeacon.org/#map/21237</code> opens Wolfe County, so you can send a colleague straight to it.</li>
-      <li>Use <b>Dark mode</b> (top right) for presentations in dark rooms, and <b>Print</b> for handouts.</li>
+      <li>Use <b>Dark mode</b> (top right) for easier reading on screens, and <b>Print</b> for handouts.</li>
       <li>The <b>Trends</b> page loads CDC's latest provisional overdose counts each time you open it, so its five-year charts include the most recent months.</li>
       <li>You can use the map with a keyboard: press Tab to move between counties and Enter to open one.</li>
     </ul>
@@ -306,7 +303,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <div class="controls">
       <div><label for="measure">Measure</label><select id="measure"></select></div>
       <div><label id="arealab">Counties</label>
-        <div class="seg" role="group" aria-labelledby="arealab">
+        <div class="seg" role="group" aria-labeledby="arealab">
           <button type="button" data-area="all" aria-pressed="true">All Kentucky</button>
           <button type="button" data-area="app" aria-pressed="false">Appalachian only</button>
         </div></div>
@@ -318,7 +315,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <div class="card mapwrap">
       <h2 class="step"><span class="num">2</span><span id="maptitle">Map</span></h2>
       <p class="muted" id="mapnote" style="margin-top:-6px"></p>
-      <svg id="mapsvg" class="map" role="img" aria-labelledby="maptitle"></svg>
+      <svg id="mapsvg" class="map" role="img" aria-labeledby="maptitle"></svg>
       <div id="tip" role="status"></div>
       <div class="legend" id="legend"></div>
       <div class="bench" id="benchline"></div>
@@ -336,29 +333,29 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <h1>Charts: patterns across Kentucky's counties</h1>
   <p class="lede">Four charts that show where risk is highest, how risk lines up with service shortages, and how Appalachian counties differ from the rest of Kentucky. Hover over a bar or point for its value; click a county to open its profile.</p>
   <div class="card">
-    <div class="row" style="align-items:flex-end"><div><h2 class="ct" id="toptitle">The 15 counties with the highest values</h2><p class="cs">Bars are coloured by region. The dashed line marks the Kentucky value.</p></div>
+    <div class="row" style="align-items:flex-end"><div><h2 class="ct" id="toptitle">The 15 counties with the highest values</h2><p class="cs">Bars are colored by region. The dashed line marks the Kentucky value.</p></div>
       <div><label class="muted" for="topm" style="display:block">Measure</label><select id="topm"></select></div></div>
-    <svg class="chart" id="topchart" role="img" aria-labelledby="toptitle"></svg>
+    <svg class="chart" id="topchart" role="img" aria-labeledby="toptitle"></svg>
     <div class="keyline"><span><span class="sw" style="background:var(--od)"></span>Appalachian county</span><span><span class="sw" style="background:var(--accent)"></span>Other Kentucky county</span></div>
   </div>
   <div class="two">
     <div class="card">
       <h2 class="ct" id="sctitle">Joint risk against service gap</h2>
-      <p class="cs">Each dot is a county. Counties in the shaded top-right box are in the top third on both scores: the <span class="nprio"></span> priority counties. The four highest-risk priority counties are labelled; hover over any dot for its name.</p>
-      <svg class="chart" id="scatter" role="img" aria-labelledby="sctitle"></svg>
+      <p class="cs">Each dot is a county. Counties in the shaded top-right box are in the top third on both scores: the <span class="nprio"></span> priority counties. The four highest-risk priority counties are labeled; hover over any dot for its name.</p>
+      <svg class="chart" id="scatter" role="img" aria-labeledby="sctitle"></svg>
       <div class="keyline"><span><span class="sw" style="background:var(--od)"></span>Priority county</span><span><span class="sw" style="background:#9fb3c6"></span>Other county</span></div>
     </div>
     <div class="card">
       <h2 class="ct" id="aptitle">Appalachian and other Kentucky counties</h2>
       <p class="cs">Median county value in each group. Appalachian counties: 54 of 120 (Appalachian Regional Commission).</p>
-      <svg class="chart" id="appchart" role="img" aria-labelledby="aptitle"></svg>
+      <svg class="chart" id="appchart" role="img" aria-labeledby="aptitle"></svg>
       <div class="keyline"><span><span class="sw" style="background:var(--od)"></span>Appalachian (54 counties)</span><span><span class="sw" style="background:var(--accent)"></span>Other Kentucky (66 counties)</span></div>
     </div>
   </div>
   <div class="card">
     <h2 class="ct" id="distitle">How counties are spread on the joint risk score</h2>
     <p class="cs">Number of counties in each band of the joint risk score (0 = Kentucky county average). Bands to the right are higher risk.</p>
-    <svg class="chart" id="hist" role="img" aria-labelledby="distitle"></svg>
+    <svg class="chart" id="hist" role="img" aria-labeledby="distitle"></svg>
   </div>
 </div>
 
@@ -375,7 +372,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <div class="card">
     <div class="row" style="align-items:flex-end"><div><h2 class="ct" id="movtitle">Counties with the largest changes</h2><p class="cs">Change in each county's rate between the two releases. Red = worse, blue = better. Counties with suppressed values in either release are left out.</p></div>
       <div><label class="muted" for="movm" style="display:block">Measure</label><select id="movm"><option value="overdose">Drug overdose deaths per 100,000</option><option value="suicide">Suicides per 100,000</option><option value="mh">Mental health providers per 100,000</option><option value="uninsured">Uninsured (%)</option></select></div></div>
-    <svg class="chart" id="movchart" role="img" aria-labelledby="movtitle"></svg>
+    <svg class="chart" id="movchart" role="img" aria-labeledby="movtitle"></svg>
     <p class="muted" style="margin:6px 0 0">The two releases share some years (for example, overdose deaths 2020–2022 and 2021–2023), so these changes are gradual by design. Changes in small counties are often within the margin of error.</p>
   </div>
 
@@ -388,7 +385,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <div class="card" id="ctrendcard">
     <div class="row" style="align-items:flex-end"><div><h2 class="ct" id="cttitle">Five-year trend for one county</h2><p class="cs">Overdose deaths among residents in each calendar year (12 months ending December), plus the latest 12 months. CDC suppresses counts of 1 to 9.</p></div>
       <div><label class="muted" for="ctc" style="display:block">County</label><select id="ctc"></select></div></div>
-    <svg class="chart" id="ctchart" role="img" aria-labelledby="cttitle"></svg>
+    <svg class="chart" id="ctchart" role="img" aria-labeledby="cttitle"></svg>
     <p class="muted" id="ctnote" style="margin:6px 0 0"></p>
   </div>
 </div>
@@ -396,17 +393,17 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
 <!-- STATES -->
 <div class="view" id="states" hidden>
   <h1>Kentucky compared with other states</h1>
-  <p class="lede">State-level values for all 50 states and the District of Columbia from the same County Health Rankings &amp; Roadmaps release. Kentucky is shown in red and its seven neighbouring states in teal.</p>
+  <p class="lede">State-level values for all 50 states and the District of Columbia from the same County Health Rankings &amp; Roadmaps release. Kentucky is shown in red and its seven neighboring states in teal.</p>
   <div class="kpis" id="statekpis"></div>
   <div class="card">
     <div class="row" style="align-items:flex-end"><div><h2 class="ct" id="sttitle">States ranked</h2><p class="cs" id="stnote"></p></div>
       <div><label class="muted" for="stm" style="display:block">Measure</label><select id="stm"></select></div></div>
-    <svg class="chart" id="statechart" role="img" aria-labelledby="sttitle"></svg>
-    <div class="keyline"><span><span class="sw" style="background:var(--od)"></span>Kentucky</span><span><span class="sw" style="background:var(--teal)"></span>Neighbouring state</span><span><span class="sw" style="background:#b8c4d0"></span>Other state</span><span>Dashed line: United States</span></div>
+    <svg class="chart" id="statechart" role="img" aria-labeledby="sttitle"></svg>
+    <div class="keyline"><span><span class="sw" style="background:var(--od)"></span>Kentucky</span><span><span class="sw" style="background:var(--teal)"></span>Neighboring state</span><span><span class="sw" style="background:#b8c4d0"></span>Other state</span><span>Dashed line: United States</span></div>
   </div>
   <div class="card">
-    <h2 class="ct">Kentucky and its neighbours</h2>
-    <p class="cs">Rank 1 = the highest value among 50 states and DC (for providers and income, rank 1 = the lowest, the least favourable).</p>
+    <h2 class="ct">Kentucky and its neighbors</h2>
+    <p class="cs">Rank 1 = the highest value among 50 states and DC (for providers and income, rank 1 = the lowest, the least favorable).</p>
     <div style="overflow:auto"><table id="nbtable"></table></div>
   </div>
 </div>
@@ -456,7 +453,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <h3>3. Levels and priority counties</h3>
   <p>Counties are split into thirds (low, medium, high) on each score. Priority counties are high on both.</p>
   <h3>4. Hot spots</h3>
-  <p>Local Moran's I with queen contiguity identifies counties whose high (or low) joint risk is shared with their neighbours, at p &lt; 0.05. <span id="moran"></span></p>
+  <p>Local Moran's I with queen contiguity identifies counties whose high (or low) joint risk is shared with their neighbors, at p &lt; 0.05. <span id="moran"></span></p>
   <h3>5. Comparisons and uncertainty</h3>
   <p>County profiles show each county's value with its 95% confidence interval where the source publishes one, alongside the Kentucky and U.S. values. A county whose interval contains the state value is not clearly different from Kentucky as a whole. Small counties have wide intervals.</p>
   <h3>Limitations</h3>
@@ -465,7 +462,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <li>The measures cover different years (see <a href="#sources">Data sources</a>), so the score describes a recent period rather than a single year.</li>
     <li>A z-score average gives the three harms equal weight; other weightings are reasonable.</li>
     <li>Frequent mental distress is a model-based survey estimate, not a count.</li>
-    <li>Counties are not people: areas of high risk contain people at low risk, and the reverse.</li>
+    <li>County figures describe whole populations: a high-risk county includes many people at low risk, and a low-risk county includes people at high risk.</li>
   </ul>
   <h3>Keeping the data current</h3>
   <p>The site is rebuilt from the raw data by an open-source R script whenever County Health Rankings &amp; Roadmaps publishes new data. The current build uses the 2025 annual release updated with the March 2026 supplemental release: overdose deaths 2021–2023, suicides 2019–2023, mental health providers 2025 and uninsurance 2023. Frequent mental distress stays at 2022 because the supplemental release has no 2023 estimates for Kentucky. The Trends page also loads CDC's monthly provisional overdose counts live in the browser, so the most recent months appear without a rebuild. Planned addition: a nonfatal overdose layer from Kentucky emergency department data.</p>
@@ -501,31 +498,31 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
   <p>Mental health conditions, suicide and opioid harm share many of the same risk factors, including chronic pain, trauma, economic hardship and limited access to care, and they often affect the same people and the same places. Most public dashboards show each harm separately. Bluegrass Beacon combines them into one joint risk score, so a county facing all three at once stands out, and so services that treat mental health and substance use together can be directed where they are most needed.</p>
   <h3>Who it is for</h3>
   <ul>
-    <li><b>Local health departments:</b> compare their county with its neighbours, with Kentucky as a whole and with the United States, using the same published figures.</li>
+    <li><b>Local health departments:</b> compare their county with its neighbors, with Kentucky as a whole and with the United States, using the same published figures.</li>
     <li><b>Opioid settlement and grant administrators:</b> identify the <span class="nprio"></span> priority counties where high joint risk coincides with a shortage of mental health services.</li>
     <li><b>Researchers and students:</b> download reproducible county data, the R code and the full method.</li>
-    <li><b>Community and faith organisations:</b> support needs assessments and funding applications with public, citable data.</li>
+    <li><b>Community and faith organizations:</b> support needs assessments and funding applications with public, citable data.</li>
   </ul>
   <h3>What it is not</h3>
   <p>Bluegrass Beacon describes counties, not people. It does not hold any personal or patient data, it does not predict individual risk, and it should not be used for decisions about individual patients.</p>
   <h3>Project lead</h3>
   <div class="author" id="author" hidden></div>
-  <p style="margin-top:12px"><b>Ruth Temitope Abioye, MPH</b> is a public health researcher specialising in behavioural health and substance use. She holds a Master of Public Health with Distinction from the University of Dundee, United Kingdom (2025), which she completed as a <b>Commonwealth Shared Scholar</b>, and a Bachelor of Public Health from Adeleke University, Nigeria (2020).</p>
+  <p style="margin-top:12px"><b>Ruth Temitope Abioye, MPH</b> is a public health researcher specializing in behavioral health and substance use. She holds a Master of Public Health with Distinction from the University of Dundee, United Kingdom (2025), which she completed as a <b>Commonwealth Shared Scholar</b>, and a Bachelor of Public Health from Adeleke University, Nigeria (2020).</p>
   <ul>
-    <li><b>Research focus:</b> the shared drivers of mental health conditions, suicide and opioid misuse, including risk factors for mortality among people who use drugs in an NIH-funded rural Appalachian Kentucky cohort.</li>
+    <li><b>Research focus:</b> the shared drivers of mental health conditions, suicide and opioid use disorder, including risk factors for mortality among people who use drugs.</li>
     <li><b>Role in Bluegrass Beacon:</b> project lead and maintainer, responsible for the tool, its public health focus and its data updates.</li>
   </ul>
   <h3 id="cite">Cite this tool</h3>
   <div class="cite" id="citetext"></div>
   <h3>Privacy and accessibility</h3>
-  <p>The site has no accounts, cookies, trackers or analytics, and nothing you do here is sent anywhere. The map can be used with a keyboard (Tab to a county, Enter to select), the colour scales were chosen to remain readable for common types of colour blindness, and every map view has an equivalent table.</p>
+  <p>The site has no accounts, cookies, trackers or analytics, and it collects no information about you. Only the Trends page contacts an outside service: your browser asks CDC's public data service for the latest provisional overdose counts. The map can be used with a keyboard (Tab to a county, Enter to select), the color scales were chosen to remain readable for common types of color blindness, and every map view has an equivalent table.</p>
   <h3>Changelog</h3>
   <ul>
-    <li><b>0.3.0 (December 2026):</b> updated to the March 2026 supplemental release (overdose deaths 2021–2023, suicides 2019–2023, providers 2025, uninsurance 2023); new Trends tab comparing the two latest releases for every county and showing five years of CDC provisional overdose deaths, live.</li>
-    <li><b>0.2.0 (December 2026):</b> renamed Bluegrass Beacon; new home page with Kentucky at-a-glance figures; county comparison with Kentucky and U.S. values; 95% confidence intervals and death counts in county profiles; Charts tab (top 15 counties, risk against service gap, Appalachian comparison, risk distribution); Kentucky vs other states tab with all 50 states and DC; live CDC provisional overdose feed; How to use guide; sortable tables; shareable county links; printable profiles.</li>
-    <li><b>0.1.1 (December 2026):</b> first public release with the County Health Rankings &amp; Roadmaps 2025 data.</li>
+    <li><b>Version 0.3.0:</b> updated to the March 2026 supplemental release (overdose deaths 2021–2023, suicides 2019–2023, providers 2025, uninsurance 2023); new Trends tab comparing the two latest releases for every county and showing five years of CDC provisional overdose deaths, live.</li>
+    <li><b>Version 0.2.0:</b> renamed Bluegrass Beacon; new home page with Kentucky at-a-glance figures; county comparison with Kentucky and U.S. values; 95% confidence intervals and death counts in county profiles; Charts tab (top 15 counties, risk against service gap, Appalachian comparison, risk distribution); Kentucky vs other states tab with all 50 states and DC; How to use guide; sortable tables; shareable county links; printable profiles.</li>
+    <li><b>Version 0.1.1:</b> first public release with the County Health Rankings &amp; Roadmaps 2025 data.</li>
   </ul>
-  <p class="muted">Code: MIT licence. <a href="https://github.com/kayoderasaqoladapo-prog/ky-joint-risk-map">Source on GitHub</a>.</p>
+  <p class="muted">Code: MIT license. <a href="https://github.com/kayoderasaqoladapo-prog/ky-joint-risk-map">Source on GitHub</a>.</p>
 </section>
 </main>
 
@@ -580,7 +577,7 @@ if (DATA.author && DATA.author.name) {
 const SRC = [["Drug overdose deaths per 100,000", "National Center for Health Statistics mortality files; Census population estimates", "overdose", "Suppressed when fewer than 10 deaths in the period"],
   ["Suicides per 100,000", "National Center for Health Statistics mortality files; Census population estimates", "suicide", "Suppressed for small counts"],
   ["Frequent mental distress (% of adults)", "CDC Behavioral Risk Factor Surveillance System (model-based estimates)", "distress", "Survey-based estimate"],
-  ["Mental health providers per 100,000", "CMS National Provider Identification file", "mh", "Psychiatrists, psychologists, counsellors and related providers"],
+  ["Mental health providers per 100,000", "CMS National Provider Identification file", "mh", "Psychiatrists, psychologists, counselors and related providers"],
   ["Uninsured (%)", "U.S. Census Bureau Small Area Health Insurance Estimates", "uninsured", "Residents under 65"],
   ["Median household income", "U.S. Census Bureau Small Area Income and Poverty Estimates", "income", ""],
   ["Population", "U.S. Census Bureau Population Estimates Program", "pop", ""]];
@@ -635,7 +632,7 @@ function stRank(k) { const r = rankOf("KY", k); return r ? `<br><b>${ord(r.r)} $
     html += k("Mental health providers per 100,000", fmt(B.ky.mh, 0), cmpText(B.ky.mh, B.us.mh, 0, "low"), `Kentucky, ${Y.mh || ""} · CMS NPI via CHR&amp;R${stRank("mh")}`, "sv");
   }
   html += k("Priority counties", prioN, "Top third for joint risk <i>and</i> top third for service gap", "Bluegrass Beacon analysis of 120 counties", "sv");
-  html += k("Hot-spot counties", hotN, "High-risk counties surrounded by high-risk neighbours (Local Moran's I, p &lt; 0.05)", "Bluegrass Beacon analysis", "od");
+  html += k("Hot-spot counties", hotN, "High-risk counties surrounded by high-risk neighbors (Local Moran's I, p &lt; 0.05)", "Bluegrass Beacon analysis", "od");
   html += k("Appalachian share of highest risk", `${appTop} of ${top30.length}`, "of the 30 highest-risk counties are Appalachian", "54 of 120 KY counties are Appalachian (ARC)");
   document.getElementById("kpis").innerHTML = html;
   const harm = (key, cls, title, desc) => {
@@ -647,13 +644,13 @@ function stRank(k) { const r = rankOf("KY", k); return r ? `<br><b>${ord(r.r)} $
       <p class="muted" style="margin:0">${sup ? `${sup} counties suppressed at source (small numbers).` : "No counties suppressed."}</p></div>`;
   };
   document.getElementById("harms").innerHTML = harm("overdose", "od", "Drug overdose deaths", "Deaths from drug poisoning per 100,000 residents.") + harm("suicide", "su", "Suicide", "Deaths by suicide per 100,000 residents.") + harm("distress", "di", "Frequent mental distress", "Adults reporting 14+ poor mental health days a month.");
-  const prioNames = C.filter(c => c.priority).sort((a, b) => a.rank - b.rank).slice(0, 4).map(c => c.name).join(", ");
+  const pn = C.filter(c => c.priority).sort((a, b) => a.rank - b.rank).slice(0, 4).map(c => c.name); const prioNames = pn.slice(0, -1).join(", ") + " and " + pn[pn.length - 1] + " counties";
   const f = [];
   if (B) f.push(`Kentucky's drug overdose death rate (${fmt(B.ky.overdose, 1)} per 100,000) is ${fmt(B.ky.overdose / B.us.overdose, 1)} times the U.S. rate, and its suicide rate (${fmt(B.ky.suicide, 1)}) is also above the national figure (${fmt(B.us.suicide, 1)}).`);
   f.push(`Joint risk is concentrated in eastern Kentucky: ${hotN} counties form a statistically significant hot spot, and ${appTop} of the ${top30.length} highest-risk counties are Appalachian. ${esc(DATA.moran)}.`);
-  f.push(`${prioN} counties combine high joint risk with a large service gap, led by ${esc(prioNames)}. These are candidates for priority outreach, screening and integrated services.`);
+  f.push(`${prioN} counties combine high joint risk with a large service gap, led by ${esc(prioNames)}. These counties are candidates for priority outreach, screening and integrated services.`);
   const mhLow = C.filter(c => c.priority && c.mh !== null).sort((a, b) => a.mh - b.mh)[0];
-  if (mhLow && B) f.push(`Among priority counties, ${esc(mhLow.name)} has the fewest mental health providers (${fmt(mhLow.mh, 0)} per 100,000, against ${fmt(B.ky.mh, 0)} statewide).`);
+  if (mhLow && B) f.push(`Among priority counties, ${esc(mhLow.name)} County has the fewest mental health providers (${fmt(mhLow.mh, 0)} per 100,000, against ${fmt(B.ky.mh, 0)} statewide).`);
   f.push(`Small counties have wide confidence intervals; check each county's interval in its profile before drawing firm conclusions.`);
   document.getElementById("findings").innerHTML = f.map(x => `<li>${x}</li>`).join("");
 })();
@@ -693,7 +690,7 @@ function colour(m, v, br) { if (v === null || v === undefined) return "url(#hatc
 function draw() {
   const m = cur(), br = m.cat ? null : breaks(m);
   document.getElementById("maptitle").textContent = m.label;
-  document.getElementById("mapnote").textContent = m.cat ? "Counties whose joint risk is significantly similar to (or different from) their neighbours." : (m.worse === "low" ? "Darker shading = lower values (more concern)." : "Darker shading = higher values (more concern).") + " Classes are fifths of the counties shown.";
+  document.getElementById("mapnote").textContent = m.cat ? "Counties whose joint risk is significantly similar to (or different from) their neighbors." : (m.worse === "low" ? "Darker shading = lower values (more concern)." : "Darker shading = higher values (more concern).") + " Classes are fifths of the counties shown.";
   C.forEach((c, i) => {
     const {p, o} = shapes[i];
     p.style.fill = m.cat ? CAT[c.cluster] : colour(m, c[m.key], br);
@@ -739,7 +736,7 @@ function select(i) {
     <div class="tags">${c.app ? '<span class="tag">Appalachian</span>' : ""}${c.priority ? '<span class="tag hot">Priority county</span>' : ""}<span class="tag">${esc(c.cluster)}</span></div>
     <p style="margin:0 0 8px">Joint risk rank <strong>${c.rank ?? "n/a"}</strong> of ${scoredN} · risk <strong>${c.riskLevel ?? "n/a"}</strong> · service gap <strong>${c.gapLevel ?? "n/a"}</strong><br><span class="muted">Population ${fmt(c.pop, 0)} · Risk score ${fmt(c.risk, 2)} · Service gap ${fmt(c.gap, 2)}</span></p>
     ${liveRow}${rows}
-    <p class="muted" style="margin:8px 0 0">Dot: ${esc(c.name)}. Dark line: Kentucky. Grey line: U.S. Bar: range across Kentucky counties.</p>
+    <p class="muted" style="margin:8px 0 0">Dot: ${esc(c.name)}. Dark line: Kentucky. Gray line: U.S. Bar: range across Kentucky counties.</p>
     <div class="actions"><button class="btn sm" type="button" id="addcmp">Add to comparison</button><button class="btn sm ghost" type="button" id="copylink">Copy link</button><button class="btn sm ghost" type="button" onclick="window.print()">Print</button></div>`;
   document.getElementById("addcmp").onclick = () => { if (!state.cmp.includes(c.fips)) { state.cmp = [...state.cmp, c.fips].slice(-3); } location.hash = "compare"; };
   document.getElementById("copylink").onclick = e => { const url = location.origin + location.pathname + "#map/" + c.fips; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => e.target.textContent = "Link copied", () => prompt("Copy this link:", url)); };
