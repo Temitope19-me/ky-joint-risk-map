@@ -291,7 +291,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <ul style="margin:6px 0 0;padding-left:20px">
       <li>Every county has its own link. For example, <code>bluegrassbeacon.org/#map/21237</code> opens Wolfe County, so you can send a colleague straight to it.</li>
       <li>Use <b>Dark mode</b> (top right) for presentations in dark rooms, and <b>Print</b> for handouts.</li>
-      <li>When a red <b>Live CDC feed</b> notice appears on the Home page, CDC's latest provisional overdose counts have loaded and can be mapped.</li>
+      <li>The <b>Trends</b> page loads CDC's latest provisional overdose counts each time you open it, so its five-year charts include the most recent months.</li>
       <li>You can use the map with a keyboard: press Tab to move between counties and Enter to open one.</li>
     </ul>
   </div>
@@ -468,7 +468,7 @@ footer ul{list-style:none;padding:0;margin:0 0 8px;display:flex;gap:16px;flex-wr
     <li>Counties are not people: areas of high risk contain people at low risk, and the reverse.</li>
   </ul>
   <h3>Keeping the data current</h3>
-  <p>The site is rebuilt from the raw data by an open-source R script whenever County Health Rankings &amp; Roadmaps publishes new data. The current build uses the 2025 annual release updated with the March 2026 supplemental release: overdose deaths 2021–2023, suicides 2019–2023, mental health providers 2025 and uninsurance 2023. Frequent mental distress stays at 2022 because the supplemental release has no 2023 estimates for Kentucky. The Trends tab and the Home page also load CDC's monthly provisional overdose counts live in the browser, so the most recent months appear without a rebuild. Planned addition: a nonfatal overdose layer from Kentucky emergency department data.</p>
+  <p>The site is rebuilt from the raw data by an open-source R script whenever County Health Rankings &amp; Roadmaps publishes new data. The current build uses the 2025 annual release updated with the March 2026 supplemental release: overdose deaths 2021–2023, suicides 2019–2023, mental health providers 2025 and uninsurance 2023. Frequent mental distress stays at 2022 because the supplemental release has no 2023 estimates for Kentucky. The Trends page also loads CDC's monthly provisional overdose counts live in the browser, so the most recent months appear without a rebuild. Planned addition: a nonfatal overdose layer from Kentucky emergency department data.</p>
 </section>
 
 <!-- DATA SOURCES -->
@@ -564,11 +564,11 @@ let state = {measure: "risk", area: "all", sel: null, cmp: [], sort: {key: "rank
 
 // Status strip, banner, footer and labels
 const yrs = k => Y[k] ? ` (${Y[k].replace("-", "–")})` : "";
-document.getElementById("status").innerHTML = `<span><b>Data:</b> ${esc(DATA.label)}</span><span><b>Overdose deaths</b>${yrs("overdose")}</span><span><b>Suicides</b>${yrs("suicide")}</span><span><b>Mental distress</b>${yrs("distress")}</span><span><b>Site updated:</b> ${esc(DATA.built)}</span>`;
+document.getElementById("status").innerHTML = `<span><b>Data:</b> ${esc(DATA.label)}</span><span><b>Overdose deaths</b>${yrs("overdose")}</span><span><b>Suicides</b>${yrs("suicide")}</span><span><b>Mental distress</b>${yrs("distress")}</span>`;
 if (DATA.sample) { const b = document.getElementById("banner"); b.hidden = false; b.textContent = "You are viewing SAMPLE DATA. The values are fictional and only show how the tool works."; }
 document.getElementById("srclabel").textContent = DATA.label;
 document.getElementById("moran").textContent = DATA.moran + " for the joint risk score.";
-document.getElementById("foot").textContent = `Bluegrass Beacon version ${DATA.version}${DATA.author && DATA.author.name ? " · Maintained by " + DATA.author.name : ""} · Built ${DATA.built} · Data: ${DATA.label}.`;
+document.getElementById("foot").textContent = `Bluegrass Beacon version ${DATA.version}${DATA.author && DATA.author.name ? " · Maintained by " + DATA.author.name : ""} · Data: ${DATA.label}.`;
 const yearNow = (DATA.built.match(/\d{4}/) || ["2026"])[0];
 document.getElementById("citetext").innerHTML = `${esc(DATA.author && DATA.author.name ? DATA.author.name.replace(", MPH", "") : "Bluegrass Beacon")}. <i>Bluegrass Beacon: county-level overdose, suicide and mental distress in Kentucky</i> [web tool]. Version ${esc(DATA.version)}. ${yearNow}. Available at https://bluegrassbeacon.org. Data: ${esc(DATA.label)}.`;
 if (DATA.author && DATA.author.name) {
@@ -733,7 +733,7 @@ function select(i) {
     return `<div class="mrow"><div class="top"><span>${m.short}</span><span class="v">${c[k] === null ? "Suppressed" : (k === "income" ? "$" : "") + fmt(c[k], m.d) + u}</span></div>
       <div class="sub">${B ? `Kentucky ${k === "income" ? "$" : ""}${fmt(B.ky[k], m.d)}${u} · U.S. ${k === "income" ? "$" : ""}${fmt(B.us[k], m.d)}${u}` : `KY county median ${fmt(MED[k], m.d)}`}${cik}${n}${m.yr && Y[m.yr] ? ` · ${Y[m.yr].replace("-", "–")}` : ""}</div>${k === "income" ? "" : dotplot(k, c[k])}</div>`;
   }).join("");
-  const liveRow = LIVE.ok ? `<div class="mrow"><div class="top"><span><span class="livedot" aria-hidden="true"></span>Provisional overdose deaths</span><span class="v">${c.liveN === null || c.liveN === undefined ? "Suppressed (1–9)" : fmt(c.liveN, 0) + " deaths"}</span></div><div class="sub">${LIVE.period}${c.live !== null && c.live !== undefined ? ` · ${fmt(c.live, 1)} per 100,000` : ""}${c.livePrev !== null && c.livePrev !== undefined && c.liveN !== null ? ` · a year earlier ${fmt(c.livePrev, 0)}` : ""} · CDC provisional</div></div>` : "";
+  const liveRow = false ? `<div class="mrow"><div class="top"><span><span class="livedot" aria-hidden="true"></span>Provisional overdose deaths</span><span class="v">${c.liveN === null || c.liveN === undefined ? "Suppressed (1–9)" : fmt(c.liveN, 0) + " deaths"}</span></div><div class="sub">${LIVE.period}${c.live !== null && c.live !== undefined ? ` · ${fmt(c.live, 1)} per 100,000` : ""}${c.livePrev !== null && c.livePrev !== undefined && c.liveN !== null ? ` · a year earlier ${fmt(c.livePrev, 0)}` : ""} · CDC provisional</div></div>` : "";
   document.getElementById("profile").innerHTML = `<h2 class="step"><span class="num">3</span>County profile</h2>
     <h3>${esc(c.name)} County</h3>
     <div class="tags">${c.app ? '<span class="tag">Appalachian</span>' : ""}${c.priority ? '<span class="tag hot">Priority county</span>' : ""}<span class="tag">${esc(c.cluster)}</span></div>
@@ -912,20 +912,6 @@ async function loadLive() {
     LIVE.ok = Object.keys(LIVE.byFips).length > 0;
     if (!LIVE.ok) return;
     C.forEach(c => { const l = LIVE.byFips[c.fips]; c.live = l && l.n !== null && c.pop ? Math.round(l.n / c.pop * 1e6) / 10 : null; c.liveN = l ? l.n : null; c.livePrev = l ? l.prev : null; });
-    MEASURES.splice(2, 0, {key: "live", label: `LIVE: provisional overdose deaths per 100,000 (${LIVE.period})`, short: "Provisional overdose deaths /100k", unit: "per 100k", d: 1, worse: "high"});
-    MK.live = MEASURES[2];
-    const o = document.createElement("option"); o.value = "live"; o.textContent = MK.live.label; sel.insertBefore(o, sel.options[2]);
-    const tot = cur.reduce((a, r) => a + (num(r[kN]) || 0), 0), totPrev = old.reduce((a, r) => a + (num(r[kN]) || 0), 0);
-    const chg = totPrev ? (tot - totPrev) / totPrev * 100 : null;
-    const topL = C.filter(c => c.liveN !== null && c.liveN !== undefined).sort((a, b) => b.liveN - a.liveN).slice(0, 5);
-    const el = document.getElementById("live"); el.hidden = false;
-    el.innerHTML = `<h2 style="font-size:1.2rem;margin:0 0 6px"><span class="livedot" aria-hidden="true"></span>Latest CDC provisional data: ${LIVE.period}</h2>
-      <p style="margin:0 0 8px;max-width:900px">At least <b>${fmt(tot, 0)}</b> Kentucky residents died of a drug overdose in the ${LIVE.period}, summed across counties with published counts${chg !== null ? `, <b class="${chg > 0 ? "up" : "down"}">${chg > 0 ? "up" : "down"} ${fmt(Math.abs(chg), 1)}%</b> on the same 12-month period a year earlier` : ""}. Counties with 1 to 9 deaths are suppressed by CDC, so the true total is higher.</p>
-      <p style="margin:0 0 6px"><b>Most deaths:</b> ${topL.map(c => `<a href="#map/${c.fips}">${esc(c.name)}</a> (${fmt(c.liveN, 0)})`).join(", ")}.</p>
-      <p class="muted" style="margin:0">Loaded live from CDC's National Center for Health Statistics (VSRR provisional county-level drug overdose death counts)${LIVE.asof ? `, data as of ${LIVE.asof}` : ""}. Provisional counts are incomplete and are revised as records arrive. <a href="#map" onclick="setTimeout(()=>{sel.value='live';sel.onchange()},0)">Map these figures →</a></p>`;
-    document.getElementById("status").insertAdjacentHTML("beforeend", `<span><span class="livedot" aria-hidden="true"></span><b>Live CDC feed:</b> ${LIVE.period}</span>`);
-    if (!document.getElementById("map").hidden) draw();
-    if (state.sel !== null) select(state.sel);
     if (!document.getElementById("trends").hidden) renderTrends();
   } catch (e) { /* CDC feed unavailable: the site works with the published dataset alone */ }
 }
